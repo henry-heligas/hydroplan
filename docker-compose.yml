@@ -1,0 +1,28 @@
+# Local PostGIS results store for hydroplan.
+#   docker compose up -d          start (data persists in the hydroplan-pgdata volume)
+#   uv run hydroplan db load out/site
+#   docker compose down           stop (add -v to delete the data)
+# The password comes from HYDROPLAN_DB_PASSWORD in a .env file beside this one, which git ignores
+# (copy .env.example). The port is bound to localhost.
+name: hydroplan
+
+services:
+  postgis:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: hydroplan
+      POSTGRES_PASSWORD: ${HYDROPLAN_DB_PASSWORD:?set HYDROPLAN_DB_PASSWORD in .env (copy .env.example)}
+      POSTGRES_DB: hydroplan
+    ports:
+      - "127.0.0.1:5433:5432"   # 5433 avoids clashing with a local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hydroplan -d hydroplan"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: hydroplan-pgdata

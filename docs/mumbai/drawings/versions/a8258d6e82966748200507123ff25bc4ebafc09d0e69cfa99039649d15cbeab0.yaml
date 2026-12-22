@@ -1,0 +1,24 @@
+# Register - the agent's memory between sessions. Schema: Register in ontology/drawing-core.yaml.
+# The agent reads this first every session and keeps it current. Moves go to drawings/log.jsonl via `drw log`.
+name: Mumbai flood case page
+stage: purpose
+standard: iso-metric
+principles: ~/.drawing-ontology/principles/practice.yaml
+purpose:
+  summary: Maps for the Mumbai flood case page on henryheligas.us, showing where a 100-year flood comes from in an estuary city.
+  audience: public
+  reader: A general web reader, not a flood specialist, who wants to see where Mumbai floods and why the sea and the rivers cannot be told apart in its creeks.
+  questions:
+    - id: Q1
+      text: In a 100-year flood today, where does the water come from the sea, from rivers and creeks, from both, or from rain ponding alone?
+    - id: Q2
+      text: How does that pattern change by 2100 in the upper sea-level case (1.01 m of rise)?
+  surprises:
+    - Most land flooded from the sea is also flooded by the river model (about two thirds today, four fifths by 2100), so the two cannot be added.
+    - The two terrain models disagree on the sea flood by about a factor of two (Copernicus keeps buildings and trees; FABDEM removes them).
+    - The only list of observed flooding spots is indicative, its points about 1 km off, so nothing observed settles which terrain is right.
+sources: []
+lens: []
+views: []
+sheets: []
+decisions: []

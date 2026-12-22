@@ -1,0 +1,101 @@
+{
+  "site": "cebu_city",
+  "title": "Cebu City, Philippines",
+  "run": "out/cebu",
+  "epsg": 32651,
+  "doc": "docs/cebu-city.md",
+  "intro": "Climate-forward flood screening for Cebu City and its neighbours: river and coastal flooding today and under future climate cases, planning zones, and the checks against Project NOAH, Aqueduct and the flooding seen after Typhoon Tino (2025).",
+  "settings": [
+    "Terrain: FABDEM V1-2 bare-earth DEM, 30 m; packaged in UTM zone 51N (EPSG:32651).",
+    "Run on hydroplan 0.7 (December 2026).",
+    "100-year 24-hour rainfall 265.7 mm: PAGASA rainfall-intensity curve for Mactan (37 years), from Phil-LiDAR 1 reports. Baseline warming +0.66 °C, the Mactan record's own (range 0.51-0.82 °C; was +0.5 °C).",
+    "Flood stage 4 m at 10 km², within 0.01 CSI of the best against NOAH 100-year (swept with hydroplan 0.5); stage-area exponent 0.26 (was 0.30); OpenStreetMap drains and streams burned in.",
+    "Coastal 100-year level 1.5 m above mean sea level: a rough estimate from the highest level in a 2006 tide-gauge report. Aqueduct prefers about 3 m.",
+    "Climate cases: present day; 2050 central (+10.9% rain, 0.2 m sea-level rise); 2100 upper (+36.4% rain, 1.01 m); high-end (SSP5-8.5, 4.4 °C; 1.60 m sea-level rise; +68.7% rain). 33 screened CMIP6 models for 2050."
+  ],
+  "validation_summary": [
+    "NOAH 100-year: CSI 0.34, hit 0.54, error bias 1.27. NOAH 25-year 0.16, 5-year 0.13.",
+    "Aqueduct 100-year river (held out): CSI 0.24.",
+    "PhilSA Sentinel-2 flooding two days after Tino: 45% inside the run's extent, against 18% by chance.",
+    "Aqueduct 100-year coastal: CSI 0.14 at 1.5 m; 0.51 at 3 m in the coastal sweep (hydroplan 0.5)."
+  ],
+  "caveats": [
+    "The coastal level is a rough estimate and the largest uncertainty.",
+    "Depths aren't validated and run too deep.",
+    "The terrain-derived layers (results, hand_m, stream order) are derived from FABDEM, which is CC BY-NC-SA 4.0: keep uses non-commercial, and check whether its share-alike terms apply before redistributing them."
+  ],
+  "validation_notes": {
+    "noah-100yr": "Project NOAH 100-year flood map",
+    "noah-25yr": "Project NOAH 25-year flood map",
+    "noah-5yr": "Project NOAH 5-year flood map",
+    "jrc-rp100": "JRC GloFAS 100-year river flood depth, riverine component, within 0.5 km",
+    "aqueduct-river-rp100": "WRI Aqueduct 100-year river (~1 km), held out",
+    "aqueduct-coast-rp100": "WRI Aqueduct 100-year coastal flooding, coastal component, within 2 km on 90 m cells",
+    "osm-waterways": "OpenStreetMap waterways (rivers not burned, so an independent check for rivers)",
+    "philsa-tino": "PhilSA Sentinel-2 flood polygons, 6 November 2025 (two days after Typhoon Tino)"
+  },
+  "references": [
+    {
+      "layer": "ref_noah_flood_100yr",
+      "path": "data/local/cebu/noah/flood_100yr.gpkg",
+      "description": "NOAH 100-year flood hazard; Var 1 = 0.1-0.5 m, 2 = 0.5-1.5 m, 3 = >1.5 m",
+      "source": "Project NOAH (UP NOAH Center), via the bettergovph mirror",
+      "licence": "ODbL 1.0"
+    },
+    {
+      "layer": "ref_noah_flood_25yr",
+      "path": "data/local/cebu/noah/flood_25yr.gpkg",
+      "description": "NOAH 25-year flood hazard; Var 1 = 0.1-0.5 m, 2 = 0.5-1.5 m, 3 = >1.5 m",
+      "source": "Project NOAH (UP NOAH Center), via the bettergovph mirror",
+      "licence": "ODbL 1.0"
+    },
+    {
+      "layer": "ref_noah_flood_5yr",
+      "path": "data/local/cebu/noah/flood_5yr.gpkg",
+      "description": "NOAH 5-year flood hazard; Var 1 = 0.1-0.5 m, 2 = 0.5-1.5 m, 3 = >1.5 m",
+      "source": "Project NOAH (UP NOAH Center), via the bettergovph mirror",
+      "licence": "ODbL 1.0"
+    },
+    {
+      "layer": "ref_noah_surge_ssa4",
+      "path": "data/local/cebu/noah/surge_ssa4.gpkg",
+      "description": "NOAH storm-surge advisory 4 (a surge scenario, not a return period)",
+      "source": "Project NOAH (UP NOAH Center), via the bettergovph mirror",
+      "licence": "ODbL 1.0"
+    },
+    {
+      "layer": "ref_aqueduct_coast_rp100",
+      "path": "data/reference/cebu/aqueduct_inuncoast_historical_nosub_hist_rp0100_0.tif",
+      "description": "WRI Aqueduct Floods 100-year coastal inundation depth (m), historical, no subsidence, about 1 km",
+      "source": "World Resources Institute, Aqueduct Floods",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "layer": "ref_aqueduct_river_rp100",
+      "path": "data/reference/cebu/aqueduct_inunriver_historical_000000000WATCH_1980_rp00100.tif",
+      "description": "WRI Aqueduct Floods 100-year river inundation depth (m), historical (WATCH 1980), about 1 km",
+      "source": "World Resources Institute, Aqueduct Floods",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "layer": "ref_philsa_tino_20251106",
+      "path": "data/local/cebu/philsa_tino/flood_20251106.gpkg",
+      "description": "Flooded areas from Sentinel-2, 6 November 2025, two days after Typhoon Kalmaegi (Tino)",
+      "source": "Philippine Space Agency (PhilSA), via HDX",
+      "licence": "CC BY"
+    },
+    {
+      "layer": "ref_osm_waterways",
+      "path": "data/local/cebu/osm/waterways.geojson",
+      "description": "Mapped rivers, streams, drains and canals",
+      "source": "OpenStreetMap contributors",
+      "licence": "ODbL 1.0 (© OpenStreetMap contributors)"
+    }
+  ],
+  "not_included": [
+    "Metro Cebu flood master plan (DPWH, 2017): not found as a public document.",
+    "FABDEM terrain tiles: CC BY-NC-SA 4.0, download from the University of Bristol (the package's hand_m and results are derived from it)."
+  ],
+  "study_licence": "set by the study owner; ask before republishing",
+  "depth_caveat": "Depths run too deep in NOAH's shallow areas; treat as relative."
+}

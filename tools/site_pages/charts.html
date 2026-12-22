@@ -1,0 +1,92 @@
+<p class="intro-note">Every chart is drawn from this study's run outputs. Hover or tap a mark for its values, and open "Show the numbers" under a chart for the full table.</p>
+
+<article class="fig" id="c-cases">
+  <header><h2>How much floods in each climate case</h2>
+    <p>Present day, then 2050 (central), 2100 (upper: heavier rain and 1 m of sea-level rise) and the high-end storyline.</p></header>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" data-metric="flooded_land_ha" aria-pressed="true">All flooding</button>
+    <button type="button" data-metric="riverine_flooded_ha" aria-pressed="false">From rivers</button>
+    <button type="button" data-metric="coastal_flooded_ha" aria-pressed="false">From the sea</button>
+    <button type="button" data-metric="developed_flooded_ha" aria-pressed="false">Built-up land</button>
+    <button type="button" data-metric="runoff_volume_m3" aria-pressed="false">Runoff volume</button>
+    <button type="button" data-metric="people_flooded" aria-pressed="false" data-people>Residents</button>
+  </div>
+  <div class="plot" data-plot></div>
+  <p class="readout" data-readout></p>
+</article>
+
+<article class="fig" id="c-people" data-people>
+  <header><h2>Who lives in the flood extent</h2>
+    <p>Residents living where the model floods in each climate case. The bar spans the estimates from different population maps; the dot is the main estimate. These are people <em>exposed</em> to flooding, not people displaced, and the maps undercount informal and very dense settlements, so read them as a floor.</p></header>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" data-metric="people_flooded" aria-pressed="true">All flooding</button>
+    <button type="button" data-metric="people_riverine" aria-pressed="false">From rivers</button>
+    <button type="button" data-metric="people_coastal" aria-pressed="false">From the sea</button>
+    <button type="button" data-metric="people_dense_flooded" aria-pressed="false">In very dense areas</button>
+  </div>
+  <div class="plot" data-plot></div>
+  <p class="readout" data-readout></p>
+</article>
+
+<article class="fig" id="c-cloud" data-cloud>
+  <header><h2>Where a cloudburst ponds</h2>
+    <p>A short, intense storm, minus what the drains carry, runs off the land into the hollows in the terrain, fills them and spills downhill to the next. This is a separate screening from the river flooding above, for the kind of flood that fills streets, underpasses and basements.</p></header>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" data-metric="pluvial_flooded_ha" aria-pressed="true">Land ponded</button>
+    <button type="button" data-metric="developed_pluvial_ha" aria-pressed="false">Built-up land ponded</button>
+    <button type="button" data-metric="people_pluvial" aria-pressed="false">Residents</button>
+    <button type="button" data-metric="pluvial_spilled_m3" aria-pressed="false">Water that runs off the area</button>
+  </div>
+  <div class="plot" data-plot></div>
+  <p class="readout" data-readout></p>
+</article>
+
+<article class="fig" id="c-stress">
+  <header><h2>What if rain gets heavier?</h2>
+    <p>The stress test raises the design storm step by step with sea level held at today's. Drag the slider to see what each increase does.</p></header>
+  <div class="slider-row">
+    <label for="stress-slider">Rainfall increase</label>
+    <input id="stress-slider" type="range" min="0" max="60" step="10" value="20">
+    <output for="stress-slider" id="stress-out">+20%</output>
+  </div>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" data-metric="developed_flooded_ha" aria-pressed="true">Built-up land flooded</button>
+    <button type="button" data-metric="detention_needed_m3" aria-pressed="false">Storage needed</button>
+    <button type="button" data-metric="people_flooded" aria-pressed="false" data-people>Residents</button>
+  </div>
+  <div class="plot" data-plot></div>
+  <p class="readout" data-readout></p>
+</article>
+
+<article class="fig" id="c-ens">
+  <header><h2>34 climate models in 2050</h2>
+    <p>Each dot is one CMIP6 climate model in 2050, under four emissions scenarios. Models whose recent warming is more than 0.25 °C from the observed were left out.</p></header>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" data-metric="gwl_c" aria-pressed="true">Global warming</button>
+    <button type="button" data-metric="rain_uplift_pct" aria-pressed="false">Heavier rain</button>
+    <button type="button" data-metric="developed_flooded_ha" aria-pressed="false">Built-up land flooded</button>
+    <button type="button" data-metric="detention_m3" aria-pressed="false">Storage needed</button>
+    <button type="button" data-metric="people_flooded" aria-pressed="false" data-people>Residents</button>
+  </div>
+  <div class="plot" data-plot></div>
+  <p class="readout" data-readout></p>
+</article>
+
+<article class="fig" id="c-cal">
+  <header><h2>Tuning the model to local flood maps</h2>
+    <p>Each line scores the model against a reference map (CSI: 1 is a perfect match) as one setting is varied. The marked value is the one the study uses.</p></header>
+  <div data-cals></div>
+</article>
+
+<article class="fig" id="c-val">
+  <header><h2>How the results compare with independent information</h2>
+    <p>Agreement with flood maps (CSI, for present-day flooding), and for records of real floods, how often the model has flooding nearby compared with chance.</p></header>
+  <div class="plot" data-plot></div>
+  <div class="plot" data-points></div>
+</article>
+
+<article class="fig" id="c-zones">
+  <header><h2>What the planning zones recommend</h2>
+    <p>Share of the study area in each zone, set by the 2100 upper case. Colours match the zone map under Maps &amp; tables.</p></header>
+  <div class="plot" data-plot></div>
+</article>

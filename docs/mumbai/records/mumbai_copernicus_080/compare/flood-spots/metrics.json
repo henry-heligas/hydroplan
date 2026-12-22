@@ -1,0 +1,28 @@
+{
+  "name": "flood-spots",
+  "points": "data/local/mumbai/spots/flood_spots.geojson",
+  "case": "present/existing",
+  "component": "total",
+  "observations": 57,
+  "outside_site": 33,
+  "buffers": {
+    "30m": {
+      "hit_rate": 0.351,
+      "chance": 0.43,
+      "hits": 20,
+      "skill": -0.138
+    },
+    "100m": {
+      "hit_rate": 0.649,
+      "chance": 0.651,
+      "hits": 37,
+      "skill": -0.004
+    },
+    "250m": {
+      "hit_rate": 0.912,
+      "chance": 0.828,
+      "hits": 52,
+      "skill": 0.489
+    }
+  }
+}

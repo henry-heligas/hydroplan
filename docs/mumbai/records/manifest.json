@@ -1,0 +1,73 @@
+{
+  "what": "Records of the Mumbai runs on hydroplan 0.8, copied byte for byte from out/ (which git ignores) so the website's Mumbai case page can read them at a committed revision. Only summary.json, the comparisons the page's figures use and the stage sweep behind its calibration are copied.",
+  "made_by": "tools/runs/mumbai_terrains_0_8.sh",
+  "copied": "2026-12-11",
+  "runs": [
+    {
+      "id": "mumbai_copernicus_080",
+      "run_folder": "out/mumbai_copernicus_080",
+      "terrain": "Copernicus DEM GLO-30/GLO-90 (ESA, AWS Open Data)",
+      "terrain_licence": "free incl. commercial, attribution",
+      "flood_stage_m": 5.0,
+      "hydroplan_version": "0.8.0",
+      "format_version": "1.7",
+      "run_utc": "2026-12-11T19:09:05+00:00",
+      "version_from": {
+        "file": "out/mumbai_copernicus_080/hydroplan.gpkg",
+        "table": "hydroplan_meta",
+        "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20",
+        "note": "summary.json carries the output format, not the hydroplan version; the run's GeoPackage carries both"
+      },
+      "files": {
+        "compare/flood-spots/metrics.json": "0d759322c61795725fde87865b53cdcfaa0c67922a7346eb2e4cdc6c022d0193",
+        "compare/jrc-rp100/metrics.json": "03b8ee4b9343d63a0aa4de32d745012e999530a53e50febf1b18acf8fda5fdfa",
+        "compare/osm-waterways/metrics.json": "634e886c578f34fd544633fa138899713b969c9b6ad1746c5cb8c1669a1bad79",
+        "summary.json": "2b51856090302a723ee99839eb8e270cfe5087ddee432befc9f880f566800604"
+      }
+    },
+    {
+      "id": "mumbai_fabdem_080",
+      "run_folder": "out/mumbai_fabdem_080",
+      "terrain": "FABDEM V1-2 (University of Bristol): N18E072_FABDEM_V1-2.tif, N19E072_FABDEM_V1-2.tif",
+      "terrain_licence": "CC BY-NC-SA 4.0 (non-commercial)",
+      "flood_stage_m": 4.0,
+      "hydroplan_version": "0.8.0",
+      "format_version": "1.7",
+      "run_utc": "2026-12-11T19:10:31+00:00",
+      "version_from": {
+        "file": "out/mumbai_fabdem_080/hydroplan.gpkg",
+        "table": "hydroplan_meta",
+        "sha256": "4a14e0c111c101937d685689e1cdc2bfe58488046ba023a0c7b1e86b25c8e7bd",
+        "note": "summary.json carries the output format, not the hydroplan version; the run's GeoPackage carries both"
+      },
+      "files": {
+        "compare/flood-spots/metrics.json": "2891459719a70613bc2ec54c3bf4025eb291502f785af3fc4893998910126fab",
+        "compare/jrc-rp100/metrics.json": "3422ebd1116274e4ad3dd9b2bca123793dd9b86a905ee9d8ee9d7019d323a956",
+        "compare/osm-waterways/metrics.json": "234c8aad18ce5290ee6b62b23177ee330fe49dc4d7ce0d36d6b38c9864e79102",
+        "summary.json": "bd72a670121c9a24bff3e51682e052af203b11a80ff4c0d82caa0c033058ac4f"
+      }
+    }
+  ],
+  "sweeps": [
+    {
+      "id": "mum_cal_fab_burn",
+      "run_folder": "out/mum_cal_fab_burn",
+      "what": "The flood-stage sweep on FABDEM with OpenStreetMap drains and streams burned in, scored against JRC's 100-year river map within 0.5 km (docs/mumbai.md, 'Terrain and stage' and 'Reproduce')",
+      "written_utc": "2026-10-28T14:40:42+00:00",
+      "hydroplan_version": null,
+      "version_note": "calibration.json does not record the hydroplan version. docs/mumbai.md says the sweep ran in October 2026 with the stage exponent then in use, 0.30; the 0.8 runs use 0.26.",
+      "files": {
+        "calibration.json": "cfe39b54da7967d82998df63885ffb2b4eaa136ba1763ae3f2648aee5d177722"
+      }
+    }
+  ],
+  "hazard_classes": {
+    "what": "The sea's flooding by depth-only hazard class (AIDR Guideline 7-3, S2186) for both runs, a floor because speed of water is not modelled; river depths are not classed (docs/mumbai.md). Copied byte for byte from out/mumbai_hazard_classes/.",
+    "made_by": "tools/runs/mumbai_hazard_classes.py",
+    "copied": "2026-12-12",
+    "files": {
+      "hazard_classes/mumbai_copernicus_080.json": "4bbc3844d1fcbbdc0812ed300d7cae3287d7336a6ede47fe452ca3c1ed0681c2",
+      "hazard_classes/mumbai_fabdem_080.json": "c2750b6be8b0bfc20ef70300917c6bed8a210a082e65143e390bc191088be44c"
+    }
+  }
+}

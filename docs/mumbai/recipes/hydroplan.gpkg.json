@@ -1,0 +1,57 @@
+{
+ "file": "data/hydroplan.gpkg",
+ "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20",
+ "bytes": 46166016,
+ "made": "2026-12-11T19:09:05+00:00",
+ "made_by": {
+  "tool": "hydroplan",
+  "version": "0.8.0",
+  "commit": "b8e2d3f",
+  "output_format": "1.7",
+  "note": "hydroplan is the author's flood model; its release 0.8.0 is not published"
+ },
+ "area": {
+  "crs": "EPSG:4326",
+  "box": [
+   72.77,
+   18.89,
+   73.0,
+   19.28
+  ]
+ },
+ "inputs": [
+  {
+   "layer": "Terrain",
+   "source": "Copernicus DEM GLO-30 (ESA, AWS Open Data), the tiles covering the box",
+   "licence": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F: free and open, the notice in the attribution required"
+  },
+  {
+   "layer": "Land cover",
+   "source": "ESA WorldCover 10 m 2021 v200 (AWS Open Data)",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "layer": "Soils",
+   "source": "ISRIC SoilGrids 2.0, clay and sand 0-5 cm, classed by the NRCS texture rule",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "layer": "Drains and streams burned into the routing",
+   "source": "data/waterways.geojson (its own recipe: recipes/waterways.geojson.json), ways tagged drain or stream",
+   "licence": "ODbL 1.0"
+  }
+ ],
+ "run": [
+  "hydroplan region plan \"72.77,18.89,73.00,19.28\" --detail standard --save plan.json",
+  "hydroplan region run --plan-file plan.json --out out --accept-placeholders --set storm_mm=600 --set coastal_level_m=2.6 --set rain_record=imd-mumbai --flood-stage-m 5 --burn waterways.geojson --burn-where \"waterway IN ('drain','stream')\" --population ghs_pop_2020=ghs_pop_2020.tif --population hrsl=hrsl.tif --informal slumClusters.geojson --ensemble cmip6_pathways.csv --ensemble-years 2050 --ensemble-scenarios ssp126,ssp245,ssp370,ssp585 --ensemble-screen 0.25 --cloudburst-mm 208 --cloudburst-hours 1 --drainage-mm 25"
+ ],
+ "reproduce": {
+  "exact": "The GeoPackage is the run's own output: a copy whose sha256 is the one above is exact.",
+  "again": [
+   "Run hydroplan 0.8.0 on the box with the two commands under run, with the input files run_note names.",
+   "Terrain, land cover and soils: hydroplan reads the versions named under inputs. Where a source still publishes that version, use it. Where it does not, run on the newest it publishes and say so.",
+   "Without hydroplan, the flood layers cannot be made again exactly: this file is the only copy of the results. Compare a new run with it layer by layer (flood_sources by case_key and source, area_ha first)."
+  ]
+ },
+ "run_note": "The second command as the run gave it (tools/runs/mumbai_terrains_0_8.sh, the Copernicus run), with each input file named by its file name only: waterways.geojson is data/waterways.geojson; the population rasters (GHS-POP 2020, HRSL), the informal-settlement outlines and the CMIP6 pathways table are not in this package."
+}

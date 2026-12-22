@@ -1,0 +1,131 @@
+{
+  "name": "osm-waterways",
+  "lines": "data/local/mumbai/osm/waterways.geojson",
+  "case": "present/existing",
+  "buffer_m": 60.0,
+  "overall": {
+    "length_km": 495.15,
+    "captured_pct": 74.9,
+    "flooded_pct": 88.4
+  },
+  "model_streams_near_mapped_pct": 39.6,
+  "by_kind": {
+    "canal": {
+      "length_km": 2.52,
+      "captured_pct": 33.4,
+      "flooded_pct": 86.4
+    },
+    "ditch": {
+      "length_km": 5.23,
+      "captured_pct": 55.6,
+      "flooded_pct": 100.0
+    },
+    "drain": {
+      "length_km": 237.12,
+      "captured_pct": 79.5,
+      "flooded_pct": 95.0
+    },
+    "river": {
+      "length_km": 100.52,
+      "captured_pct": 64.1,
+      "flooded_pct": 84.9
+    },
+    "stream": {
+      "length_km": 149.77,
+      "captured_pct": 76.4,
+      "flooded_pct": 80.0
+    }
+  },
+  "by_name": {
+    "Mithi River": {
+      "length_km": 18.16,
+      "captured_pct": 80.9,
+      "flooded_pct": 91.5
+    },
+    "Dahisar River": {
+      "length_km": 15.26,
+      "captured_pct": 85.9,
+      "flooded_pct": 94.5
+    },
+    "Oshiwara River": {
+      "length_km": 13.7,
+      "captured_pct": 93.0,
+      "flooded_pct": 89.8
+    },
+    "Chena River": {
+      "length_km": 8.24,
+      "captured_pct": 84.4,
+      "flooded_pct": 100.0
+    },
+    "Thane Creek": {
+      "length_km": 7.6,
+      "captured_pct": 63.3,
+      "flooded_pct": 43.4
+    },
+    "Poisar Drain": {
+      "length_km": 6.32,
+      "captured_pct": 87.5,
+      "flooded_pct": 100.0
+    },
+    "Irla Nala": {
+      "length_km": 5.66,
+      "captured_pct": 84.4,
+      "flooded_pct": 100.0
+    },
+    "Boisar Drain": {
+      "length_km": 4.29,
+      "captured_pct": 88.7,
+      "flooded_pct": 82.1
+    },
+    "Manori Creek": {
+      "length_km": 3.99,
+      "captured_pct": 98.1,
+      "flooded_pct": 66.2
+    },
+    "Mogara Nallah": {
+      "length_km": 2.42,
+      "captured_pct": 100.0,
+      "flooded_pct": 98.1
+    },
+    "Nane Pada Nalla": {
+      "length_km": 2.28,
+      "captured_pct": 100.0,
+      "flooded_pct": 100.0
+    },
+    "Somaiyya Nalla": {
+      "length_km": 2.04,
+      "captured_pct": 93.4,
+      "flooded_pct": 100.0
+    },
+    "Malad Creek": {
+      "length_km": 1.73,
+      "captured_pct": 53.2,
+      "flooded_pct": 98.3
+    },
+    "Nane pada nalla": {
+      "length_km": 1.36,
+      "captured_pct": 100.0,
+      "flooded_pct": 100.0
+    },
+    "Kamvadi": {
+      "length_km": 1.02,
+      "captured_pct": 0.0,
+      "flooded_pct": 0.0
+    },
+    "Aarey": {
+      "length_km": 0.97,
+      "captured_pct": 100.0,
+      "flooded_pct": 100.0
+    },
+    "ganga": {
+      "length_km": 0.4,
+      "captured_pct": 22.2,
+      "flooded_pct": 100.0
+    },
+    "B Maharaj Singh Marg": {
+      "length_km": 0.07,
+      "captured_pct": 100.0,
+      "flooded_pct": 100.0
+    }
+  }
+}

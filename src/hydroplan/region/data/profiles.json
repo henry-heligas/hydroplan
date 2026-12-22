@@ -1,0 +1,36 @@
+{
+  "_comment": "Where to find better local data. Hints name sources only; no values are asserted here.",
+  "_default": {
+    "rainfall": "National meteorological service IDF tables or design-rainfall atlas for the area.",
+    "dem": "National lidar or IfSAR terrain models beat the 30 m Copernicus surface model, especially in cities and forests (it includes buildings and canopy). FABDEM removes them but is non-commercial.",
+    "landcover": "Municipal land-use or zoning maps; ESA WorldCover has a single built-up class, so imperviousness is approximated.",
+    "soils": "National soil survey hydrologic soil groups; SoilGrids texture is a coarse global estimate.",
+    "coastal": "1%-annual-chance extreme still-water level from the national tide authority, or the global COAST-RP (Dullaart et al. 2021) or GTSR (Muis et al.) datasets.",
+    "slr": "Regional, vertical-land-motion-inclusive sea-level projections (AR6 regional values via the NASA Sea Level Projection Tool)."
+  },
+  "USA": {
+    "applies_to": ["USA", "PRI", "VIR", "GUM", "ASM", "MNP"],
+    "rainfall": "NOAA Atlas 14 via the Precipitation Frequency Data Server (fetched automatically when reachable); switch to Atlas 15 once NOAA publishes it.",
+    "dem": "USGS 3DEP lidar (1 m / 1/3 arc-second) via The National Map.",
+    "landcover": "Annual NLCD Collection 1.1 (30 m, developed-intensity classes); run with --landcover-scheme nlcd.",
+    "soils": "NRCS SSURGO / gSSURGO hydrologic soil groups.",
+    "coastal": "NOAA CO-OPS extreme water levels at the nearest tide gauge, or FEMA Flood Insurance Study stillwater elevations.",
+    "slr": "NOAA 2022 Interagency scenarios with vertical land motion (NASA Sea Level Projection Tool); load with --slr-csv."
+  },
+  "PHL": {
+    "rainfall": "PAGASA rainfall intensity-duration-frequency (RIDF) tables for the nearest synoptic station.",
+    "dem": "Phil-LiDAR / UP DREAM lidar DEMs and NAMRIA IfSAR (5 m).",
+    "landcover": "NAMRIA land cover; local comprehensive land use plans (CLUP).",
+    "soils": "Bureau of Soils and Water Management soil maps.",
+    "coastal": "PAGASA and GeoRiskPH / Project NOAH storm-surge hazard maps.",
+    "slr": "Land subsidence of several cm per year has been reported around Manila Bay; use projections that include vertical land motion."
+  },
+  "JAM": {
+    "rainfall": "Meteorological Service of Jamaica rainfall frequency records.",
+    "dem": "National lidar or survey terrain where available from the National Spatial Data Management Division.",
+    "landcover": "National land-use maps and development orders.",
+    "soils": "Rural Agricultural Development Authority / national soil survey maps.",
+    "coastal": "ODPEM and national storm-surge hazard mapping.",
+    "slr": "Regional projections for the Caribbean (NASA Sea Level Projection Tool, nearest tide gauge or grid cell)."
+  }
+}

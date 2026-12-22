@@ -1,0 +1,6 @@
+# The release of its tool this project runs on. Moving it to another release is the owner's
+# choice: `drw use VERSION --note WHY`. Written by the tool: do not edit it by hand.
+tool: "drw"
+version: "0.6.0"
+chosen: "2026-12-11"
+note: "The owner moved the Mumbai set to 0.6.0 on 2026-12-11 for web figures, layer filters, street labels and previews"

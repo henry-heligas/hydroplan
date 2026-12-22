@@ -1,0 +1,81 @@
+<div class="grid-2 contrib">
+<div class="prose">
+  <h2>Add what the maps miss</h2>
+  <p>These studies are built from satellite data and global models, and they miss what people who live in these places know. If you know of an informal settlement the population maps leave out, how high the water rose in a past flood, or a drain, pump or wall that changes who floods, add it here. Each contribution is reviewed and then used to check and correct the next runs.</p>
+  <div class="callout">
+    <p><b>Who sees this.</b> Only you and the study's editors (the instructor) can read what you submit. Other contributors can't. Locations of informal settlements can put people at risk of eviction, so they are never published without review.</p>
+    <p><b>Please don't</b> include names, phone numbers or photos of private people, or anything someone told you in confidence.</p>
+  </div>
+  <form id="cf" class="cform" novalidate>
+    <div class="row">
+      <label for="cf-site">Study area</label>
+      <select id="cf-site" required></select>
+    </div>
+    <fieldset class="row">
+      <legend>What are you adding?</legend>
+      <div class="kinds" id="cf-kinds"></div>
+    </fieldset>
+    <div class="row two">
+      <div><label for="cf-place">Place</label>
+        <input id="cf-place" maxlength="200" placeholder="e.g. Barangay Tumana, along the Marikina River">
+        <p class="hint">Barangay, street, landmark or river.</p></div>
+      <div><label for="cf-coords">Coordinates <span class="opt">(optional)</span></label>
+        <input id="cf-coords" inputmode="decimal" maxlength="60" placeholder="14.6512, 121.0987">
+        <p class="hint">Latitude, longitude, e.g. copied from a map app.</p></div>
+    </div>
+    <div class="row three" data-for="flood">
+      <div><label for="cf-date">When <span class="opt">(optional)</span></label>
+        <input id="cf-date" maxlength="40" placeholder="e.g. Sept 2009 (Ondoy)"></div>
+      <div><label for="cf-depth">Water depth, metres <span class="opt">(optional)</span></label>
+        <input id="cf-depth" inputmode="decimal" maxlength="10" placeholder="e.g. 1.5"></div>
+      <div><label for="cf-hh">Households <span class="opt">(optional)</span></label>
+        <input id="cf-hh" inputmode="numeric" maxlength="10" placeholder="e.g. 300"></div>
+    </div>
+    <div class="row">
+      <label for="cf-text">What you know</label>
+      <textarea id="cf-text" rows="5" maxlength="2000" required placeholder="Describe it in your own words: what happens there, how you know, and anything the study's maps get wrong."></textarea>
+      <p class="hint"><span id="cf-count">0</span> / 2,000 characters</p>
+    </div>
+    <div class="row">
+      <label for="cf-source">How do you know?</label>
+      <select id="cf-source">
+        <option value="lived">I live or lived there</option>
+        <option value="family">Family or friends live there</option>
+        <option value="visited">I've been there</option>
+        <option value="news">News or social media</option>
+        <option value="official">An official source (please say which)</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="row checks">
+      <label><input type="checkbox" id="cf-consent" required> I agree this may be used, after review, to check and improve the studies, and shown in anonymised, summarised form.</label>
+      <label><input type="checkbox" id="cf-credit"> Credit me by name if this is used (otherwise it stays anonymous).</label>
+    </div>
+    <div class="actions">
+      <button type="submit" id="cf-submit" disabled>Add contribution</button>
+      <p class="status" id="cf-status" role="status" aria-live="polite">Connecting…</p>
+    </div>
+  </form>
+</div>
+<aside class="side">
+  <div class="checked"><h3>Your contributions</h3><div id="cf-mine"><p class="hint">Nothing yet.</p></div></div>
+  <div class="checked" id="cf-how"><h3>What happens next</h3><ul>
+    <li>The instructor reviews each contribution and marks it accepted, needs checking, or not used.</li>
+    <li>Accepted flood marks are scored against the model, like the high-water marks at San Diego.</li>
+    <li>Settlements and household counts are compared with the population maps, as the Malabon and Davao community counts were.</li>
+    <li>What changes is described on the study pages, without names unless you asked for credit.</li>
+  </ul></div>
+</aside>
+</div>
+<section class="review" id="cf-review" hidden>
+  <h2>Review contributions <span class="opt">(editors only)</span></h2>
+  <div class="review-tools">
+    <label for="cf-filter">Show</label>
+    <select id="cf-filter"><option value="all">All</option><option value="new">Not yet reviewed</option>
+      <option value="accepted">Accepted</option><option value="needs-check">Needs checking</option><option value="declined">Not used</option></select>
+    <button type="button" id="cf-export" class="secondary" hidden>Download accepted as GeoJSON</button>
+    <span class="hint" id="cf-rcount"></span>
+  </div>
+  <div class="tw"><table class="rtable"><thead><tr><th>Study</th><th>Kind</th><th>Place</th><th>What they know</th><th>Details</th><th>From</th><th>Status</th></tr></thead>
+    <tbody id="cf-rows"></tbody></table></div>
+</section>

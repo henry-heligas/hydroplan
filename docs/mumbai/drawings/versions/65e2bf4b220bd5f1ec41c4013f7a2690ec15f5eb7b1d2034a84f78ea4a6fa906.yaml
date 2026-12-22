@@ -1,0 +1,6 @@
+# The release of its tool this project runs on. Moving it to another release is the owner's
+# choice: `drw use VERSION --note WHY`. Written by the tool: do not edit it by hand.
+tool: "drw"
+version: "0.9.1"
+chosen: "2026-12-19"
+note: "owner, 2026-12-17: 'yes please do those three', the third being to move the Mumbai set onto frozen copies of its data with recipes, for a data package; owner, 2026-12-19: release and install drw 0.9.1 ('Merge, release, install'), and issue the redrawn figures to the public if they come out identical to M42 ('Yes, if identical')"

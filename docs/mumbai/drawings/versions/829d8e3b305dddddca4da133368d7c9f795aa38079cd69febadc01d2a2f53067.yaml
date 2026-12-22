@@ -1,0 +1,6 @@
+# The release of its tool this project runs on. Moving it to another release is the owner's
+# choice: `drw use VERSION --note WHY`. Written by the tool: do not edit it by hand.
+tool: "drw"
+version: "0.7.0"
+chosen: "2026-12-15"
+note: "owner, 2026-12-15: the print portfolio's scale bar and north mark on every map ('The portfolio style one should be used everywhere'), and 'yes, go ahead with all four' to release drw 0.7.0 and redraw these figures with it"

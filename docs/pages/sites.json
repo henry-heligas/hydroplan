@@ -1,0 +1,414 @@
+{
+ "hub_url": "https://claude.ai/artifact/DhM68Y5SVMAPxadeAt5KWy",
+ "hub": {
+  "title": "Seven Flood Studies",
+  "heading": "Flood screening in seven cities",
+  "kicker": "hydroplan · climate-forward flood screening · October 2026",
+  "lede": "Cagayan de Oro, San Diego–Tijuana, Mumbai, a Philippine suite of Metro Manila, Cebu City and Davao City, and Chicago: where floods are likely today, how climate change shifts them, and how far free global data can be trusted."
+ },
+ "sites": [
+  {
+   "key": "cagayan-de-oro",
+   "run": "out/cdo",
+   "doc": "docs/cagayan-de-oro.md",
+   "url": "https://claude.ai/artifact/SoARMfAK3e6kcFU7LNDski",
+   "title": "Cagayan de Oro Flood Study",
+   "heading": "Cagayan de Oro, Philippines",
+   "kicker": "hydroplan study 1 of 7 · Cagayan de Oro River · 30 m",
+   "lede": "A city at the mouth of a large upland river: how well free global data reproduces its official flood maps, and what changes with warming.",
+   "setting": "Large upland river basin reaching the sea",
+   "settings": {
+    "flood_stage_m": 7,
+    "coastal_level_m": 1.5,
+    "coastal_placeholder": true
+   },
+   "checked": [
+    "Project NOAH 100-year flood map: CSI 0.49, with about the same total area.",
+    "JRC global 100-year map (not used for calibration): CSI 0.51.",
+    "**Depths don't match:** 1.5–2 m too deep where NOAH maps shallow water.",
+    "**Not checked:** coastal flooding (placeholder level) and observed floods."
+   ],
+   "validation": [
+    {
+     "name": "noah-100yr",
+     "label": "Project NOAH 100-year"
+    },
+    {
+     "name": "noah-25yr",
+     "label": "Project NOAH 25-year"
+    },
+    {
+     "name": "noah-5yr",
+     "label": "Project NOAH 5-year"
+    },
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/cdo_calib_stage",
+     "title": "River flood height",
+     "chosen": 7,
+     "references": {
+      "noah100": "NOAH 100-year",
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "Agreement keeps rising to 10 m, but depths get worse; 7 m (with an 8 m cap) was chosen as the compromise."
+    }
+   ]
+  },
+  {
+   "key": "san-diego-tijuana",
+   "run": "out/sdtj",
+   "doc": "docs/san-diego-tijuana.md",
+   "url": "https://claude.ai/artifact/UcRfjSj2EeWPaf5cvv2k5n",
+   "title": "San Diego–Tijuana Flood Study",
+   "heading": "San Diego–Tijuana",
+   "kicker": "hydroplan study 2 of 7 · USA and Mexico · 50 m",
+   "lede": "Two cities, one coast and a river that crosses the border: flash floods in dry canyons and rising seas at the estuary.",
+   "setting": "Semi-arid canyons and mesas across a border",
+   "settings": {
+    "flood_stage_m": 1,
+    "coastal_level_m": 2.5,
+    "coastal_placeholder": false
+   },
+   "checked": [
+    "FEMA 1% flood zones (near mapped streams): CSI 0.43.",
+    "48 high-water marks from the January 2024 flood: 75% within ~100 m of modelled flooding, against 8% by chance; depths within ±0.5 m at 70%.",
+    "USGS CoSMoS coastal flooding with 1 m of sea-level rise (not used for calibration): CSI 0.51.",
+    "**Not checked:** anything on the Tijuana side."
+   ],
+   "validation": [
+    {
+     "name": "fema-1pct-near",
+     "label": "FEMA 1% zones (near mapped)"
+    },
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year"
+    },
+    {
+     "name": "cosmos-100yr-slr0",
+     "label": "CoSMoS coastal, today"
+    },
+    {
+     "name": "cosmos-100yr-slr100",
+     "label": "CoSMoS coastal, +1 m"
+    },
+    {
+     "name": "usgs-hwm-2024",
+     "label": "High-water marks, Jan 2024"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/sdtj_calib_stage",
+     "title": "River flood height",
+     "chosen": 1,
+     "references": {
+      "fema": "FEMA 1% zones",
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "FEMA prefers 0.75 m and JRC 1.5 m; 1 m is the joint best."
+    },
+    {
+     "path": "out/sdtj_calib_coast",
+     "title": "Coastal level",
+     "chosen": 2.5,
+     "references": {
+      "cosmos0": "CoSMoS 100-year, today"
+     },
+     "caption": "Against USGS CoSMoS present-day 100-year coastal flooding."
+    }
+   ]
+  },
+  {
+   "key": "mumbai",
+   "run": "out/mumbai",
+   "doc": "docs/mumbai.md",
+   "url": "https://claude.ai/artifact/2rhSzryW7kkzYnrFeGkJe9",
+   "title": "Mumbai Flood Study",
+   "heading": "Mumbai, India",
+   "kicker": "hydroplan study 3 of 7 · Greater Mumbai · 30 m bare earth",
+   "lede": "A flat, reclaimed megacity with monsoon rain and large tides: what free data can and can't show.",
+   "setting": "Flat reclaimed city, monsoon rain, large tides",
+   "settings": {"coastal_placeholder": false},
+   "checked": [
+    "JRC global 100-year map: CSI 0.61, but the fit is flat above 4 m, so the calibration is loose.",
+    "The Mithi, Dahisar and Oshiwara rivers have a model channel along 82–91% of their length.",
+    "A public list of flooding spots showed no skill within 100 m; its locations are about 1 km off.",
+    "**Not checked:** observed flood extents, depths, and street-level waterlogging."
+   ],
+   "validation": [
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year (rivers)"
+    },
+    {
+     "name": "aqueduct-coast-rp100",
+     "label": "Aqueduct 100-year (coast)"
+    },
+    {
+     "name": "flood-spots",
+     "label": "Flooding spots (hobby list)"
+    },
+    {
+     "name": "flood-spots-pluvial",
+     "label": "Flooding spots vs cloudburst ponding"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/mum_cal_fab_burn",
+     "title": "River flood height",
+     "chosen": 4,
+     "references": {
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "On FABDEM with nallahs burned in. Agreement is nearly flat above 4 m, so the smallest height within 0.01 of the best was used."
+    },
+    {
+     "path": "out/mum_cal_coast",
+     "title": "Coastal level",
+     "chosen": 2.6,
+     "references": {
+      "aq-coast": "Aqueduct 100-year coastal"
+     },
+     "caption": "Aqueduct's 1 km map prefers higher levels; 2.6 m, the highest level recorded at Apollo Bandar, was kept."
+    }
+   ]
+  },
+  {
+   "key": "metro-manila",
+   "run": "out/manila",
+   "doc": "docs/metro-manila.md",
+   "url": "https://claude.ai/artifact/5SVGZHcw4w4fTNpMHWiA3S",
+   "title": "Metro Manila Flood Study",
+   "heading": "Metro Manila, Philippines",
+   "kicker": "hydroplan study 4 of 7 · Philippine urban suite · 30 m bare earth",
+   "lede": "A low, sinking capital region between a bay and a lake: the national flood map reproduced, and what it leaves out.",
+   "setting": "Low, sinking capital region between a bay and a lake",
+   "settings": {"coastal_placeholder": false},
+   "checked": [
+    "Project NOAH 100-year map: CSI 0.51, better than NOAH's 25- and 5-year maps.",
+    "A global coastal model prefers the same 1.4 m coastal level as the tide-gauge record.",
+    "Satellite flood map, August 2026: 56% of the observed flooding inside the run's extent, against 50% by chance.",
+    "**Not checked:** depths (too deep), pumping and floodgates, and land subsidence."
+   ],
+   "validation": [
+    {
+     "name": "noah-100yr",
+     "label": "NOAH 100-year"
+    },
+    {
+     "name": "noah-25yr",
+     "label": "NOAH 25-year"
+    },
+    {
+     "name": "noah-5yr",
+     "label": "NOAH 5-year"
+    },
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year"
+    },
+    {
+     "name": "aqueduct-coast-rp100",
+     "label": "Aqueduct 100-year (coast)"
+    },
+    {
+     "name": "eos-2026aug",
+     "label": "Satellite, Aug 2026"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/man_cal",
+     "title": "River flood height",
+     "chosen": 5,
+     "references": {
+      "noah100": "NOAH 100-year",
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "Both maps peak at 6 m, but the curves are flat from 4 m; 5 m is the smallest height within 0.01 of the best."
+    },
+    {
+     "path": "out/man_cal_coast",
+     "title": "Coastal level",
+     "chosen": 1.4,
+     "references": {
+      "aq-coast": "Aqueduct 100-year coastal"
+     },
+     "caption": "Aqueduct's best fit is 1.4 m, the highest level recorded at Manila South Harbor (Pedring, 2011)."
+    }
+   ]
+  },
+  {
+   "key": "cebu-city",
+   "run": "out/cebu",
+   "doc": "docs/cebu-city.md",
+   "url": "https://claude.ai/artifact/6F1hk8sRHddfgAMvvFNZdM",
+   "title": "Cebu City Flood Study",
+   "heading": "Cebu City, Philippines",
+   "kicker": "hydroplan study 5 of 7 · Philippine urban suite · 30 m bare earth",
+   "lede": "Short, fast rivers under steep hills: flash floods confirmed from space, and an uncertain coast.",
+   "setting": "Narrow coastal plain under steep hills",
+   "settings": {"coastal_placeholder": false},
+   "checked": [
+    "Project NOAH 100-year map: CSI 0.34 with about the right total area.",
+    "After Typhoon Tino: 45% of the flooding seen by satellite inside the run's extent, against 18% by chance.",
+    "The Mananga and Guadalupe rivers have a model channel along 94% of their length.",
+    "**Not checked:** the coastal level (a rough estimate) and depths."
+   ],
+   "validation": [
+    {
+     "name": "noah-100yr",
+     "label": "NOAH 100-year"
+    },
+    {
+     "name": "noah-25yr",
+     "label": "NOAH 25-year"
+    },
+    {
+     "name": "noah-5yr",
+     "label": "NOAH 5-year"
+    },
+    {
+     "name": "aqueduct-river-rp100",
+     "label": "Aqueduct 100-year (rivers)"
+    },
+    {
+     "name": "aqueduct-coast-rp100",
+     "label": "Aqueduct 100-year (coast)"
+    },
+    {
+     "name": "philsa-tino",
+     "label": "Satellite, after Tino"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/ceb_cal",
+     "title": "River flood height",
+     "chosen": 4,
+     "references": {
+      "noah100": "NOAH 100-year"
+     },
+     "caption": "Agreement is flat from 3 to 6 m; 4 m is within 0.01 of the best and has the most balanced error bias."
+    },
+    {
+     "path": "out/ceb_cal_coast",
+     "title": "Coastal level",
+     "chosen": 1.5,
+     "references": {
+      "aq-coast": "Aqueduct 100-year coastal"
+     },
+     "caption": "Aqueduct prefers about 3 m; the gauge-based estimate of 1.5 m was kept, and the gap is the site's largest uncertainty."
+    }
+   ]
+  },
+  {
+   "key": "davao-city",
+   "run": "out/davao",
+   "doc": "docs/davao-city.md",
+   "url": "https://claude.ai/artifact/STGvEtsGcBPu9Bv1A8xHqg",
+   "title": "Davao City Flood Study",
+   "heading": "Davao City, Philippines",
+   "kicker": "hydroplan study 6 of 7 · Philippine urban suite · 30 m bare earth",
+   "lede": "A large river reaching a sheltered gulf: two reference maps that disagree, and a bug found along the way.",
+   "setting": "Large river reaching a sheltered gulf",
+   "settings": {"coastal_placeholder": false},
+   "checked": [
+    "Project NOAH 100-year map: CSI 0.36; JRC global map: 0.43.",
+    "The Davao River has a model channel along 94% of its length.",
+    "A double-counted upstream catchment was found and fixed in the toolset.",
+    "**Not checked:** any observed flood (none available) and depths."
+   ],
+   "validation": [
+    {
+     "name": "noah-100yr",
+     "label": "NOAH 100-year"
+    },
+    {
+     "name": "noah-25yr",
+     "label": "NOAH 25-year"
+    },
+    {
+     "name": "noah-5yr",
+     "label": "NOAH 5-year"
+    },
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year"
+    },
+    {
+     "name": "aqueduct-river-rp100",
+     "label": "Aqueduct 100-year (rivers)"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/dav_cal",
+     "title": "River flood height",
+     "chosen": 6,
+     "references": {
+      "noah100": "NOAH 100-year",
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "NOAH keeps improving up to 10 m while JRC peaks at 4–5 m; 6 m is within 0.01 of the best on both."
+    }
+   ]
+  },
+  {
+   "key": "chicago",
+   "run": "out/chicago",
+   "doc": "docs/chicago.md",
+   "url": "https://claude.ai/artifact/FRaf1baaWZu3xYdvweiGeX",
+   "title": "Chicago Flood Study",
+   "heading": "Chicago, Illinois",
+   "kicker": "hydroplan study 7 of 7 · combined sewers on a lake plain · 10 m lidar",
+   "lede": "A flat, sewered city on an old lake bed: where a river-based screening stops working, and what it still finds.",
+   "setting": "Flat sewered city on an old lake bed",
+   "settings": {"coastal_placeholder": false},
+   "checked": [
+    "FEMA 100-year zones: CSI 0.10, the weakest fit of the seven; the model floods about four times FEMA's area.",
+    "July 2023 basement-flooding reports: 38% within 30 m of the model's flooding, against 17% by chance.",
+    "Cloudburst ponding (80 mm in an hour) does no better than chance at locating those basement floods.",
+    "The Des Plaines, North Branch and Sanitary and Ship Canal have a model channel along 84–100% of their length.",
+    "**Not checked:** sewers, the Deep Tunnel and its reservoirs, and depths."
+   ],
+   "validation": [
+    {
+     "name": "fema-sfha",
+     "label": "FEMA 100-year zones"
+    },
+    {
+     "name": "jrc-rp100",
+     "label": "JRC global 100-year"
+    },
+    {
+     "name": "basement-311-2023",
+     "label": "Basement floods, July 2023"
+    },
+    {
+     "name": "basement-311-2023-pluvial",
+     "label": "Basement floods vs cloudburst ponding"
+    }
+   ],
+   "calibration": [
+    {
+     "path": "out/chi_cal_st15",
+     "title": "River flood height (channels ≥ 15 km²)",
+     "chosen": 1,
+     "references": {
+      "fema": "FEMA 100-year",
+      "jrc100": "JRC 100-year"
+     },
+     "caption": "FEMA prefers the smallest flood heights; even its best setting floods about four times FEMA's area. With the default 0.25 km² channels, agreement was lower still (0.06)."
+    }
+   ]
+  }
+ ]
+}

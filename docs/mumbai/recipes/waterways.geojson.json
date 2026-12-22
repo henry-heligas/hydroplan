@@ -1,0 +1,36 @@
+{
+ "file": "data/waterways.geojson",
+ "sha256": "e3af3bf41813e9653b1e17ade20360896db34eac622d613ace6729be963459aa",
+ "bytes": 525034,
+ "made": "2026-10-28T14:21:00+00:00",
+ "made_by": {
+  "tool": "hydroplan's tools/fetch_osm_waterways.py"
+ },
+ "source": {
+  "name": "OpenStreetMap",
+  "licence": "ODbL 1.0, © OpenStreetMap contributors",
+  "read_through": "the public Overpass API",
+  "box": [
+   72.77,
+   18.89,
+   73.0,
+   19.28
+  ],
+  "waterway": [
+   "river",
+   "stream",
+   "canal",
+   "drain",
+   "ditch"
+  ],
+  "retrieved_utc": "2026-10-28T14:21:00+00:00"
+ },
+ "reproduce": {
+  "exact": "A copy whose sha256 is the one above is exact. OpenStreetMap read through Overpass records only the time of the fetch, not a snapshot, so no other copy is.",
+  "again": [
+   "Closest: OpenStreetMap's full-history planet file as of the time above, cut to the box, keeping the ways tagged waterway with one of the values above, with their tags (name, waterway).",
+   "Newer: the same ways from a current extract of OpenStreetMap covering the box, such as Geofabrik's for India's Western Zone, read from disk. Say it is newer, and as of when.",
+   "Please do not ask a public Overpass server for a whole region: an extract carries the same data without loading a shared service."
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "id": "I5",
+ "source": "S2",
+ "timestamp": "2026-12-12T06:25:46Z",
+ "tool": "drw.intake 0.6.3",
+ "sha256": "e3af3bf41813e9653b1e17ade20360896db34eac622d613ace6729be963459aa",
+ "bytes": 525034,
+ "format": "GeoJSON",
+ "epsg": 4326,
+ "crs_from": "implied",
+ "placed": false,
+ "layers": [
+  {
+   "name": "waterways",
+   "geometry": "line",
+   "features": 1057,
+   "bounds": [
+    72.7881477,
+    18.7627191,
+    73.4086125,
+    19.3262728
+   ],
+   "fields": [
+    "intermittent",
+    "name",
+    "osm_id",
+    "tunnel",
+    "waterway"
+   ],
+   "invalid": 0
+  }
+ ],
+ "findings": [
+  {
+   "metric": "crs.lonlat",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "crs.present",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.finite",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.valid",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  }
+ ]
+}

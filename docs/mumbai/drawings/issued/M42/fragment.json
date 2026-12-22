@@ -1,0 +1,124 @@
+{
+ "credits": [
+  "Flood sources modelled with hydroplan 0.8 on terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Soils: ISRIC SoilGrids 2.0 (CC BY 4.0). Drains and streams © OpenStreetMap contributors (ODbL).",
+  "Rivers and creeks © OpenStreetMap contributors (ODbL).",
+  "Streets, sea and lakes © OpenStreetMap contributors (ODbL)."
+ ],
+ "decision": {
+  "audience": "public",
+  "decided_by": "person",
+  "id": "K3"
+ },
+ "fragment": "M42",
+ "issued": "2026-12-16T04:13:50Z",
+ "items": [
+  {
+   "files": [
+    {
+     "path": "sheets/F-01.svg",
+     "sha256": "670b9553f1ccb5292492b23dffb5ab5fd63df32b86148c5fe294f9574b0f99f7"
+    }
+   ],
+   "inputs_hash": "e405ac735010f456eee10e10546d55a70e8ed24b1feefafdd13c2696ac6b70be",
+   "item": "F-01",
+   "made": "computed",
+   "proved": "made again from its inputs before it was issued, and found the same",
+   "record": "D14",
+   "restriction": "open"
+  },
+  {
+   "files": [
+    {
+     "path": "sheets/F-02.svg",
+     "sha256": "9e1bb023f0924cfd02a427b8a5c9ed05025db6691f3dcbcef24b6243c96aa534"
+    }
+   ],
+   "inputs_hash": "5fb4b5d60c7dfa39dab398523bb81b255080ba98ff1097002420d8c57f9e1332",
+   "item": "F-02",
+   "made": "computed",
+   "proved": "made again from its inputs before it was issued, and found the same",
+   "record": "D15",
+   "restriction": "open"
+  },
+  {
+   "files": [
+    {
+     "path": "sheets/F-03.svg",
+     "sha256": "64a3ff804844930fd1e262dd793d0d257c58c5d49740a5a971b4dece202fa672"
+    }
+   ],
+   "inputs_hash": "36380a96ff3487e870c3a559ce746dc793f5b9829ed2bd7ec28b898b692678b3",
+   "item": "F-03",
+   "made": "computed",
+   "proved": "made again from its inputs before it was issued, and found the same",
+   "record": "D16",
+   "restriction": "open"
+  }
+ ],
+ "made_against": {
+  "pin.yaml": "829d8e3b305dddddca4da133368d7c9f795aa38079cd69febadc01d2a2f53067",
+  "register.yaml": "279f7609633f4560f6dcbe618e386a760a9ecb546153ef2546755dc0ee4f854a"
+ },
+ "made_by": {
+  "core": "ontology-core 0.7.2",
+  "tool": "drw 0.7.0"
+ },
+ "not_included": "References name what the items rest on, with hashes and terms. Their contents are not in this fragment.",
+ "project": "Mumbai flood case page",
+ "references": [
+  {
+   "attribution": "Flood sources modelled with hydroplan 0.8 on terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Soils: ISRIC SoilGrids 2.0 (CC BY 4.0). Drains and streams © OpenStreetMap contributors (ODbL).",
+   "id": "S1",
+   "kind": "vector",
+   "licence": "The owner's own model results. Derived from the Copernicus DEM GLO-30 (Licence for Copernicus DEM instance COP-DEM-GLO-30-F, free and open, notice required), ESA WorldCover 10 m 2021 v200 (CC BY 4.0), ISRIC SoilGrids 2.0 (CC BY 4.0) and OpenStreetMap drains and streams burned into the routing (ODbL 1.0)",
+   "origin": "hydroplan region run on the Copernicus DEM GLO-30 at a 5 m flood stage (tools/runs/mumbai_terrains_0_8.sh, docs/mumbai.md)",
+   "origin_version": "hydroplan 0.8.0, output format 1.7, written 2026-12-11T19:09:05Z (hydroplan_meta)",
+   "path": "../../../../climate_hydrology_toolset/out/mumbai_copernicus_080/hydroplan.gpkg",
+   "restriction": "open",
+   "retrieved": "2026-12-11",
+   "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20"
+  },
+  {
+   "attribution": "Rivers and creeks © OpenStreetMap contributors (ODbL).",
+   "id": "S2",
+   "kind": "vector",
+   "licence": "ODbL 1.0",
+   "origin": "OpenStreetMap, taken by hydroplan's tools/fetch_osm_waterways.py (waterways.geojson.json beside it); the same file the run burned and scored",
+   "origin_version": "OpenStreetMap as retrieved 2026-10-28T14:21:00Z, bbox 72.77,18.89,73.00,19.28, kinds river|stream|canal|drain|ditch",
+   "path": "../../../../climate_hydrology_toolset/data/local/mumbai/osm/waterways.geojson",
+   "restriction": "open",
+   "retrieved": "2026-10-28",
+   "sha256": "e3af3bf41813e9653b1e17ade20360896db34eac622d613ace6729be963459aa"
+  },
+  {
+   "attribution": "Streets, sea and lakes © OpenStreetMap contributors (ODbL).",
+   "id": "S3",
+   "kind": "vector",
+   "licence": "ODbL 1.0",
+   "origin": "urban-morpho-engine, built offline on 2026-12-11 from Geofabrik's Western Zone extract of OpenStreetMap (western-zone-latest.osm.pbf, read from disk), cut to the hydroplan run's box (lon 72.77-73.00, lat 18.89-19.28). Streets by the City Connectivity atlas's own network code (drive network, simplified, the atlas's 500 m margin kept); railways, coastline and water bodies by the engine's OSMHarvester; sea and land by the engine's sea.py from the coastline (the GeoPackage's layer_sources table)",
+   "origin_version": "OpenStreetMap data as of 2026-12-11T21:21:20Z; extract SHA-256 516e09e085c67b12be007e38529f8f2086ad49d78380219688ef223ac0d72084; built 2026-12-11",
+   "path": "../../../../urban-morpho-engine/outputs/geopackages/mumbai_hydrology_basemap.gpkg",
+   "restriction": "open",
+   "retrieved": "2026-12-11",
+   "sha256": "98fbad6ec115e7c3a596e2ad069019521ce4896d25c34cb6a5fe7fc4c76a69c9"
+  }
+ ],
+ "screened": {
+  "allowed": {},
+  "by": "ontology-core 0.7.2",
+  "not_screened": [],
+  "note": "A screen that passes means none of these were found in what it could read. It does not mean the files are safe.",
+  "rules": [
+   "O1",
+   "O2",
+   "O3",
+   "O4",
+   "O5",
+   "O6",
+   "O7",
+   "O8",
+   "O9"
+  ],
+  "waived": []
+ }
+}

@@ -1,0 +1,236 @@
+{
+  "what": "The sea's flooding by depth-only hazard class (summary['hazard_classes'], output format 1.8), computed from the rasters of a run made before 1.8",
+  "run": "out/mumbai_copernicus_080",
+  "hydroplan_version": "0.8.1",
+  "made_utc": "2026-12-12T06:20:41+00:00",
+  "cell_ha": 0.09,
+  "rasters_sha256": {
+    "coastal_depth_present_existing.tif": "6cfadaecb84a6cfa901c8878c467ec31f498a35f544b74fd6225756800c895bb",
+    "coastal_depth_2050-central_existing.tif": "60682827102966b2be4244ba2c9fb2043908d5fa56bd1de7270b72eb05356c39",
+    "coastal_depth_2100-upper_existing.tif": "954ea832c2ca4c28c033f294115d2bf304101b3562df9766fdbf479a96d088d1",
+    "coastal_depth_high-end_existing.tif": "b1c0c59a318b8da2caa201a4aca0f7d108a9cb24ba7cc647cd86f902cfc180da",
+    "population_ghs_pop_2020.tif": "62e91f18eabb6f98e7a886793de37544b4d92249344182d8a1ab5f50d7bfb721",
+    "population_hrsl.tif": "0f02fbd77e62acb3b1fa45b572084713f33cecb53d246ec61330111a3fae2c41"
+  },
+  "hazard_classes": {
+    "component": "coastal",
+    "caveat": "a floor: speed of water is not modelled",
+    "not_classed": "river flooding: its depth is a flood stage fitted to flood extent, not to depth, less the height above the nearest channel, and it has not matched reference depths (docs/mumbai.md, docs/cagayan-de-oro.md)",
+    "classes": [
+      {
+        "class": "H1",
+        "max_depth_m": 0.3,
+        "meaning": "generally safe for vehicles, people and buildings",
+        "label": "H1, generally safe for vehicles, people and buildings (a floor: speed of water is not modelled)"
+      },
+      {
+        "class": "H2",
+        "max_depth_m": 0.5,
+        "meaning": "unsafe for small vehicles",
+        "label": "H2, unsafe for small vehicles (a floor: speed of water is not modelled)"
+      },
+      {
+        "class": "H3",
+        "max_depth_m": 1.2,
+        "meaning": "unsafe for vehicles, children and the elderly",
+        "label": "H3, unsafe for vehicles, children and the elderly (a floor: speed of water is not modelled)"
+      },
+      {
+        "class": "H4",
+        "max_depth_m": 2.0,
+        "meaning": "unsafe for vehicles and people",
+        "label": "H4, unsafe for vehicles and people (a floor: speed of water is not modelled)"
+      },
+      {
+        "class": "H5",
+        "max_depth_m": 4.0,
+        "meaning": "unsafe for vehicles and people; all building types vulnerable to structural damage, some less robust building types vulnerable to failure",
+        "label": "H5, unsafe for vehicles and people; all building types vulnerable to structural damage, some less robust building types vulnerable to failure (a floor: speed of water is not modelled)"
+      },
+      {
+        "class": "H6",
+        "max_depth_m": null,
+        "meaning": "unsafe for vehicles and people; all building types considered vulnerable to failure",
+        "label": "H6, unsafe for vehicles and people; all building types considered vulnerable to failure (a floor: speed of water is not modelled)"
+      }
+    ],
+    "results": {
+      "present/existing": [
+        {
+          "class": "H1",
+          "land_ha": 622.89,
+          "people": 2877,
+          "people_low": 1881,
+          "people_high": 3873
+        },
+        {
+          "class": "H2",
+          "land_ha": 680.67,
+          "people": 1899,
+          "people_low": 1140,
+          "people_high": 2658
+        },
+        {
+          "class": "H3",
+          "land_ha": 1249.02,
+          "people": 5130,
+          "people_low": 3506,
+          "people_high": 6754
+        },
+        {
+          "class": "H4",
+          "land_ha": 233.82,
+          "people": 2859,
+          "people_low": 2522,
+          "people_high": 3196
+        },
+        {
+          "class": "H5",
+          "land_ha": 278.28,
+          "people": 1792,
+          "people_low": 1706,
+          "people_high": 1877
+        },
+        {
+          "class": "H6",
+          "land_ha": 0.63,
+          "people": 137,
+          "people_low": 32,
+          "people_high": 242
+        }
+      ],
+      "2050-central/existing": [
+        {
+          "class": "H1",
+          "land_ha": 590.67,
+          "people": 3884,
+          "people_low": 2721,
+          "people_high": 5047
+        },
+        {
+          "class": "H2",
+          "land_ha": 615.33,
+          "people": 3152,
+          "people_low": 2052,
+          "people_high": 4251
+        },
+        {
+          "class": "H3",
+          "land_ha": 1978.74,
+          "people": 7661,
+          "people_low": 4888,
+          "people_high": 10434
+        },
+        {
+          "class": "H4",
+          "land_ha": 357.75,
+          "people": 3434,
+          "people_low": 2902,
+          "people_high": 3966
+        },
+        {
+          "class": "H5",
+          "land_ha": 327.96,
+          "people": 2354,
+          "people_low": 2267,
+          "people_high": 2441
+        },
+        {
+          "class": "H6",
+          "land_ha": 0.63,
+          "people": 137,
+          "people_low": 32,
+          "people_high": 242
+        }
+      ],
+      "2100-upper/existing": [
+        {
+          "class": "H1",
+          "land_ha": 398.52,
+          "people": 11048,
+          "people_low": 7076,
+          "people_high": 15021
+        },
+        {
+          "class": "H2",
+          "land_ha": 367.65,
+          "people": 9492,
+          "people_low": 6007,
+          "people_high": 12977
+        },
+        {
+          "class": "H3",
+          "land_ha": 1887.21,
+          "people": 21992,
+          "people_low": 15174,
+          "people_high": 28810
+        },
+        {
+          "class": "H4",
+          "land_ha": 2477.07,
+          "people": 12222,
+          "people_low": 8414,
+          "people_high": 16030
+        },
+        {
+          "class": "H5",
+          "land_ha": 725.22,
+          "people": 7678,
+          "people_low": 6598,
+          "people_high": 8758
+        },
+        {
+          "class": "H6",
+          "land_ha": 1.8,
+          "people": 445,
+          "people_low": 208,
+          "people_high": 682
+        }
+      ],
+      "high-end/existing": [
+        {
+          "class": "H1",
+          "land_ha": 490.05,
+          "people": 23338,
+          "people_low": 14979,
+          "people_high": 31698
+        },
+        {
+          "class": "H2",
+          "land_ha": 423.09,
+          "people": 16619,
+          "people_low": 10653,
+          "people_high": 22585
+        },
+        {
+          "class": "H3",
+          "land_ha": 1655.82,
+          "people": 41878,
+          "people_low": 27463,
+          "people_high": 56294
+        },
+        {
+          "class": "H4",
+          "land_ha": 2848.77,
+          "people": 23538,
+          "people_low": 16147,
+          "people_high": 30930
+        },
+        {
+          "class": "H5",
+          "land_ha": 2287.8,
+          "people": 15348,
+          "people_low": 11347,
+          "people_high": 19350
+        },
+        {
+          "class": "H6",
+          "land_ha": 197.1,
+          "people": 1452,
+          "people_low": 1116,
+          "people_high": 1788
+        }
+      ]
+    }
+  }
+}

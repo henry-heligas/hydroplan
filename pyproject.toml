@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydroplan"
+version = "0.8.1"
+description = "Climate-forward hydrology screening for master planning: terrain routing, runoff, flood hazard and planning zones by global warming level"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+maps = ["matplotlib>=3.7"]
+geo = ["rasterio>=1.3", "pyogrio>=0.9", "shapely>=2.0"]  # GeoTIFF I/O, GeoPackage export
+region = ["hydroplan[geo]", "matplotlib>=3.7"]
+web = ["fastapi>=0.115", "uvicorn>=0.30"]
+db = ["hydroplan[geo]", "psycopg[binary]>=3.2"]  # PostGIS results store
+
+[project.scripts]
+hydroplan = "hydroplan.cli:main"
+
+[dependency-groups]
+# Installed by `uv sync` by default; not part of the published package.
+dev = [
+    "hydroplan[region,web,db]",  # so `uv sync` gives the full toolset
+    "pytest>=8",
+    "httpx>=0.27",  # FastAPI TestClient
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hydroplan = ["web/*", "region/data/*", "sql/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+extend-exclude = ["research_notes", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Long lines are message strings; zip() pairs over pts/pts[1:] are intentionally unequal.
+ignore = ["E501", "B905"]

@@ -1,0 +1,174 @@
+{
+ "id": "I8",
+ "source": "S3",
+ "timestamp": "2026-12-16T04:12:52Z",
+ "tool": "drw.intake 0.7.0",
+ "sha256": "98fbad6ec115e7c3a596e2ad069019521ce4896d25c34cb6a5fe7fc4c76a69c9",
+ "bytes": 14450688,
+ "format": "GeoPackage",
+ "epsg": 32643,
+ "crs_from": "file",
+ "placed": false,
+ "layers": [
+  {
+   "name": "coastline",
+   "geometry": "line",
+   "features": 78,
+   "bounds": [
+    265773.48503828165,
+    2085006.1669971736,
+    292441.1574255322,
+    2136860.8101941426
+   ],
+   "fields": [
+    "all_tags",
+    "building",
+    "fid",
+    "id",
+    "landuse",
+    "name",
+    "natural",
+    "source"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  },
+  {
+   "name": "land",
+   "geometry": "polygon",
+   "features": 12,
+   "bounds": [
+    265773.48500000057,
+    2089847.0190000003,
+    289821.1999999996,
+    2133297.809
+   ],
+   "fields": [
+    "area_m2",
+    "fid",
+    "source"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  },
+  {
+   "name": "railways",
+   "geometry": "line",
+   "features": 1805,
+   "bounds": [
+    269870.8476462885,
+    2088405.6845409044,
+    296461.7946633791,
+    2137452.792673457
+   ],
+   "fields": [
+    "all_tags",
+    "bridge",
+    "fid",
+    "id",
+    "name",
+    "source",
+    "tunnel"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  },
+  {
+   "name": "sea",
+   "geometry": "polygon",
+   "features": 1,
+   "bounds": [
+    265091.74835679855,
+    2089959.18513926,
+    289516.64285709336,
+    2133315.7197222454
+   ],
+   "fields": [
+    "area_m2",
+    "fid",
+    "source"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  },
+  {
+   "name": "streets",
+   "geometry": "line",
+   "features": 59005,
+   "bounds": [
+    266482.0243745913,
+    2089371.4896183729,
+    290311.75124113203,
+    2133768.147550728
+   ],
+   "fields": [
+    "fid",
+    "highway",
+    "length_m",
+    "name"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  },
+  {
+   "name": "water_bodies",
+   "geometry": "polygon",
+   "features": 617,
+   "bounds": [
+    266008.7726781934,
+    2087156.9051527702,
+    297723.14888372703,
+    2140115.97856669
+   ],
+   "fields": [
+    "all_tags",
+    "fid",
+    "id",
+    "landuse",
+    "name",
+    "natural",
+    "source",
+    "tunnel"
+   ],
+   "invalid": 0,
+   "epsg": 32643
+  }
+ ],
+ "findings": [
+  {
+   "metric": "crs.present",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.finite",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.valid",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  }
+ ]
+}

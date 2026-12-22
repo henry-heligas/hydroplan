@@ -1,0 +1,36 @@
+{
+  "name": "jrc-rp100",
+  "description": "",
+  "reference": "data/reference/mumbai/jrc_rp100_depth.tif",
+  "reference_resolution_m": 89.9,
+  "reference_threshold": 0.05,
+  "component": "riverine",
+  "comparison_cell_m": 90.0,
+  "focus_km": 0.5,
+  "extent": null,
+  "land_ha": 35369.5,
+  "cases": {
+    "present/existing": {
+      "both_ha": 14987.43,
+      "run_only_ha": 6369.84,
+      "reference_only_ha": 3137.13,
+      "run_ha": 21357.27,
+      "reference_ha": 18124.56,
+      "hit_rate": 0.827,
+      "false_alarm_ratio": 0.298,
+      "critical_success_index": 0.612,
+      "bias": 2.03
+    },
+    "2100-upper/existing": {
+      "both_ha": 15398.1,
+      "run_only_ha": 6977.34,
+      "reference_only_ha": 2726.46,
+      "run_ha": 22375.44,
+      "reference_ha": 18124.56,
+      "hit_rate": 0.85,
+      "false_alarm_ratio": 0.312,
+      "critical_success_index": 0.613,
+      "bias": 2.559
+    }
+  }
+}

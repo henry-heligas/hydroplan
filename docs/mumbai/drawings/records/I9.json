@@ -1,0 +1,153 @@
+{
+ "id": "I9",
+ "source": "S4",
+ "timestamp": "2026-12-20T01:01:40Z",
+ "tool": "drw.intake 0.9.1",
+ "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20",
+ "bytes": 46166016,
+ "format": "GeoPackage",
+ "crs_from": "none",
+ "units": "m",
+ "units_declared": "m",
+ "placed": true,
+ "layers": [
+  {
+   "name": "basins",
+   "geometry": "polygon",
+   "features": 103,
+   "bounds": [
+    -11310.0,
+    -21690.0,
+    12210.0,
+    21690.0
+   ],
+   "fields": [
+    "area_ha",
+    "basin",
+    "detention_central_m3",
+    "detention_upper_m3",
+    "fid",
+    "flooded_baseline_pct",
+    "flooded_zoning_pct",
+    "gi_footprint_central_ha",
+    "gi_footprint_upper_ha",
+    "gi_opportunity_ha",
+    "impervious_existing_pct",
+    "impervious_plan_pct",
+    "runoff_baseline_m3",
+    "runoff_central_m3",
+    "runoff_upper_m3"
+   ],
+   "invalid": 0
+  },
+  {
+   "name": "flood_extents",
+   "geometry": "polygon",
+   "features": 31196,
+   "bounds": [
+    -11400.0,
+    -21690.0,
+    12210.0,
+    21690.0
+   ],
+   "fields": [
+    "area_ha",
+    "case_key",
+    "extent",
+    "fid"
+   ],
+   "invalid": 0
+  },
+  {
+   "name": "flood_sources",
+   "geometry": "polygon",
+   "features": 35632,
+   "bounds": [
+    -11400.0,
+    -21690.0,
+    12210.0,
+    21690.0
+   ],
+   "fields": [
+    "area_ha",
+    "case_key",
+    "fid",
+    "source"
+   ],
+   "invalid": 0
+  },
+  {
+   "name": "planning_zones",
+   "geometry": "polygon",
+   "features": 6,
+   "bounds": [
+    -11850.0,
+    -21690.0,
+    12210.0,
+    21690.0
+   ],
+   "fields": [
+    "area_ha",
+    "code",
+    "fid",
+    "guidance",
+    "zone"
+   ],
+   "invalid": 0
+  },
+  {
+   "name": "streams",
+   "geometry": "line",
+   "features": 27990,
+   "bounds": [
+    -11085.0,
+    -21675.0,
+    12195.0,
+    21675.0
+   ],
+   "fields": [
+    "fid",
+    "strahler",
+    "upstream_km2"
+   ],
+   "invalid": 0
+  }
+ ],
+ "findings": [
+  {
+   "metric": "crs.present",
+   "verdict": "warn",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": "no CRS in the file: it is local, and needs `units` and a `placement` to be drawn in a projected frame"
+  },
+  {
+   "metric": "geometry.finite",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.valid",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.intake",
+   "offending_ids": [],
+   "hint": ""
+  }
+ ]
+}

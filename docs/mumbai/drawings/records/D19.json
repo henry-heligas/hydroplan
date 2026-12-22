@@ -1,0 +1,565 @@
+{
+ "id": "D19",
+ "sheet": "F-03",
+ "timestamp": "2026-12-20T01:02:21Z",
+ "tool": "drw 0.9.1; shapely 2.2.0; GEOS 3.14.1; pyproj 3.8.0; PROJ 9.8.1",
+ "inputs_hash": "932fed13cd5abb21878772c382822914c5c2238c36972aa2e99b920c09f40d89",
+ "file": "sheets/F-03.svg",
+ "sha256": "ada6bcc97b282e23382d2cd3a56a0030d2944442b94c54f6524dc804253f076b",
+ "frame": "EPSG:32643",
+ "sources": [
+  {
+   "source": "S4",
+   "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20"
+  },
+  {
+   "source": "S5",
+   "sha256": "e3af3bf41813e9653b1e17ade20360896db34eac622d613ace6729be963459aa"
+  },
+  {
+   "source": "S6",
+   "sha256": "98fbad6ec115e7c3a596e2ad069019521ce4896d25c34cb6a5fe7fc4c76a69c9"
+  }
+ ],
+ "views": [
+  {
+   "view": "V3",
+   "scale": 50000,
+   "bounds": [
+    266250.0,
+    2118250.0,
+    272350.0,
+    2130250.0
+   ],
+   "pivot": [
+    269300.0,
+    2124250.0
+   ],
+   "paper_mm": [
+    122.0,
+    240.0
+   ],
+   "north_deg": 0.7218,
+   "layers": [
+    {
+     "source": "S6",
+     "layer": "sea",
+     "features": 1,
+     "rule": "match:sea",
+     "drawn": true
+    },
+    {
+     "source": "S6",
+     "layer": "water_bodies",
+     "features": 60,
+     "rule": "match:water_bodies",
+     "drawn": true
+    },
+    {
+     "source": "S4",
+     "layer": "flood_sources",
+     "features": 850,
+     "rule": "match:flood_sources",
+     "drawn": true,
+     "where": {
+      "field": "case_key",
+      "equals": "present/existing"
+     },
+     "field": "source",
+     "categories": [
+      {
+       "value": "sea",
+       "features": 163
+      },
+      {
+       "value": "both",
+       "features": 243
+      },
+      {
+       "value": "river",
+       "features": 241
+      },
+      {
+       "value": "rain",
+       "features": 203
+      }
+     ]
+    },
+    {
+     "source": "S4",
+     "layer": "streams",
+     "features": 2307,
+     "rule": "match:streams",
+     "drawn": true
+    },
+    {
+     "source": "S6",
+     "layer": "streets",
+     "features": 3251,
+     "rule": "match:streets",
+     "drawn": true
+    },
+    {
+     "source": "S5",
+     "layer": "waterways",
+     "features": 2,
+     "rule": "match:waterways",
+     "drawn": true,
+     "where": {
+      "field": "name",
+      "one_of": [
+       "Mithi River",
+       "Dahisar River",
+       "Oshiwara River",
+       "Chena River",
+       "Malad Creek",
+       "Manori Creek",
+       "Thane Creek"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "view": "V4",
+   "scale": 50000,
+   "bounds": [
+    266250.0,
+    2118250.0,
+    272350.0,
+    2130250.0
+   ],
+   "pivot": [
+    269300.0,
+    2124250.0
+   ],
+   "paper_mm": [
+    122.0,
+    240.0
+   ],
+   "north_deg": 0.7218,
+   "layers": [
+    {
+     "source": "S6",
+     "layer": "sea",
+     "features": 1,
+     "rule": "match:sea",
+     "drawn": true
+    },
+    {
+     "source": "S6",
+     "layer": "water_bodies",
+     "features": 60,
+     "rule": "match:water_bodies",
+     "drawn": true
+    },
+    {
+     "source": "S4",
+     "layer": "flood_sources",
+     "features": 904,
+     "rule": "match:flood_sources",
+     "drawn": true,
+     "where": {
+      "field": "case_key",
+      "equals": "2100-upper/existing"
+     },
+     "field": "source",
+     "categories": [
+      {
+       "value": "sea",
+       "features": 166
+      },
+      {
+       "value": "both",
+       "features": 229
+      },
+      {
+       "value": "river",
+       "features": 346
+      },
+      {
+       "value": "rain",
+       "features": 163
+      }
+     ]
+    },
+    {
+     "source": "S4",
+     "layer": "streams",
+     "features": 2307,
+     "rule": "match:streams",
+     "drawn": true
+    },
+    {
+     "source": "S6",
+     "layer": "streets",
+     "features": 3251,
+     "rule": "match:streets",
+     "drawn": true
+    },
+    {
+     "source": "S5",
+     "layer": "waterways",
+     "features": 2,
+     "rule": "match:waterways",
+     "drawn": true,
+     "where": {
+      "field": "name",
+      "one_of": [
+       "Mithi River",
+       "Dahisar River",
+       "Oshiwara River",
+       "Chena River",
+       "Malad Creek",
+       "Manori Creek",
+       "Thane Creek"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "credits": [
+  "Flood sources modelled with hydroplan 0.8 on terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Soils: ISRIC SoilGrids 2.0 (CC BY 4.0). Drains and streams © OpenStreetMap contributors (ODbL).",
+  "Rivers and creeks © OpenStreetMap contributors (ODbL).",
+  "Streets, sea and lakes © OpenStreetMap contributors (ODbL)."
+ ],
+ "restriction": "open",
+ "ground": "dark #232326",
+ "measures": [
+  {
+   "metric": "scale.standard",
+   "subject": "V3",
+   "value": 50000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.missing",
+   "subject": "V3",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.unknown",
+   "subject": "V3",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.unknown",
+   "subject": "V3",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "subject": "V3",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.small",
+   "subject": "V3",
+   "value": 0.0841,
+   "unit": "share",
+   "max": 0.5,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.invalid",
+   "subject": "V3",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.area",
+   "subject": "V3",
+   "value": 1.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.distortion",
+   "subject": "V3",
+   "value": 257.9412,
+   "unit": "ppm",
+   "max": 1000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.placed",
+   "subject": "V3",
+   "value": 2.0,
+   "unit": "labels",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.dropped",
+   "subject": "V3",
+   "value": 0.0,
+   "unit": "labels",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.overlapping",
+   "subject": "V3",
+   "value": 0.0,
+   "unit": "labels",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "north.true",
+   "subject": "V3",
+   "value": 0.7218,
+   "unit": "deg clockwise from sheet top",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "scale.standard",
+   "subject": "V4",
+   "value": 50000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.missing",
+   "subject": "V4",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.unknown",
+   "subject": "V4",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.unknown",
+   "subject": "V4",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "subject": "V4",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.small",
+   "subject": "V4",
+   "value": 0.0834,
+   "unit": "share",
+   "max": 0.5,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.invalid",
+   "subject": "V4",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.area",
+   "subject": "V4",
+   "value": 1.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.distortion",
+   "subject": "V4",
+   "value": 257.9412,
+   "unit": "ppm",
+   "max": 1000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.placed",
+   "subject": "V4",
+   "value": 2.0,
+   "unit": "labels",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.dropped",
+   "subject": "V4",
+   "value": 0.0,
+   "unit": "labels",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.overlapping",
+   "subject": "V4",
+   "value": 0.0,
+   "unit": "labels",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "north.true",
+   "subject": "V4",
+   "value": 0.7218,
+   "unit": "deg clockwise from sheet top",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "georeference.assumed",
+   "subject": "F-03",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "attribution.complete",
+   "subject": "F-03",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "colours.distinct",
+   "subject": "F-03",
+   "value": 0.0,
+   "unit": "pairs",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "colours.ground",
+   "subject": "F-03",
+   "value": 0.0,
+   "unit": "entries",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "legend.overlapping",
+   "subject": "F-03",
+   "value": 0.0,
+   "unit": "labels",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  }
+ ]
+}

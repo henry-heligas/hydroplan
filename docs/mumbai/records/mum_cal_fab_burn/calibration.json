@@ -1,0 +1,117 @@
+{
+  "parameter": "flood_stage_m",
+  "stage_ref_area_km2": 10.0,
+  "references": [
+    {
+      "name": "jrc100",
+      "path": "data/reference/mumbai/jrc_rp100_depth.tif",
+      "focus_km": 0.5,
+      "threshold": 0.05
+    }
+  ],
+  "sweep": [
+    {
+      "value": 1.0,
+      "jrc100": {
+        "both_ha": 8678.52,
+        "run_only_ha": 2417.22,
+        "reference_only_ha": 8626.23,
+        "run_ha": 11095.74,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.502,
+        "false_alarm_ratio": 0.218,
+        "critical_success_index": 0.44,
+        "bias": 0.28
+      }
+    },
+    {
+      "value": 2.0,
+      "jrc100": {
+        "both_ha": 11383.83,
+        "run_only_ha": 3794.22,
+        "reference_only_ha": 5920.92,
+        "run_ha": 15178.05,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.658,
+        "false_alarm_ratio": 0.25,
+        "critical_success_index": 0.54,
+        "bias": 0.641
+      }
+    },
+    {
+      "value": 3.0,
+      "jrc100": {
+        "both_ha": 12995.64,
+        "run_only_ha": 4984.47,
+        "reference_only_ha": 4309.11,
+        "run_ha": 17980.11,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.751,
+        "false_alarm_ratio": 0.277,
+        "critical_success_index": 0.583,
+        "bias": 1.157
+      }
+    },
+    {
+      "value": 4.0,
+      "jrc100": {
+        "both_ha": 13910.13,
+        "run_only_ha": 5941.35,
+        "reference_only_ha": 3394.62,
+        "run_ha": 19851.48,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.804,
+        "false_alarm_ratio": 0.299,
+        "critical_success_index": 0.598,
+        "bias": 1.75
+      }
+    },
+    {
+      "value": 5.0,
+      "jrc100": {
+        "both_ha": 14506.92,
+        "run_only_ha": 6769.44,
+        "reference_only_ha": 2797.83,
+        "run_ha": 21276.36,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.838,
+        "false_alarm_ratio": 0.318,
+        "critical_success_index": 0.603,
+        "bias": 2.42
+      }
+    },
+    {
+      "value": 6.0,
+      "jrc100": {
+        "both_ha": 14925.42,
+        "run_only_ha": 7494.39,
+        "reference_only_ha": 2379.33,
+        "run_ha": 22419.81,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.863,
+        "false_alarm_ratio": 0.334,
+        "critical_success_index": 0.602,
+        "bias": 3.15
+      }
+    },
+    {
+      "value": 8.0,
+      "jrc100": {
+        "both_ha": 15402.24,
+        "run_only_ha": 8675.28,
+        "reference_only_ha": 1902.51,
+        "run_ha": 24077.52,
+        "reference_ha": 17304.75,
+        "hit_rate": 0.89,
+        "false_alarm_ratio": 0.36,
+        "critical_success_index": 0.593,
+        "bias": 4.56
+      }
+    }
+  ],
+  "best_joint": 5.0,
+  "best_each": {
+    "jrc100": 5.0
+  },
+  "leave_one_out": {}
+}

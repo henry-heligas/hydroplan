@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hydroplan regions</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <strong>hydroplan</strong>
+  <span class="muted">Climate-forward hydrology screening, anywhere</span>
+</header>
+<main class="layout">
+  <aside class="panel" id="panel">
+    <section id="s-area">
+      <h2><span class="step">1</span>Choose an area</h2>
+      <div class="search">
+        <input id="q" type="search" placeholder="Country, US state or city: Jamaica, Florida, Manila…" autocomplete="off" aria-label="Search places">
+        <ul id="results" role="listbox"></ul>
+      </div>
+      <div class="row">
+        <button id="draw" class="ghost" type="button">Draw a box on the map</button>
+        <label class="ghost file">Upload GeoJSON<input type="file" id="geojson" accept=".geojson,.json" hidden></label>
+      </div>
+      <p id="selected" class="muted">Search, click a country on the map, draw a box, or upload a boundary.</p>
+    </section>
+
+    <section id="s-detail">
+      <h2><span class="step">2</span>Level of detail</h2>
+      <div class="seg" role="radiogroup" aria-label="Level of detail">
+        <label><input type="radio" name="detail" value="quick"><span><b>Quick</b><small>~0.5 M cells</small></span></label>
+        <label><input type="radio" name="detail" value="standard" checked><span><b>Standard</b><small>~2 M cells</small></span></label>
+        <label><input type="radio" name="detail" value="detailed"><span><b>Detailed</b><small>~6 M cells</small></span></label>
+      </div>
+      <p class="muted small">Cell size follows from the land area: cities run at 30 m, islands and states at a few hundred metres, countries as a regional screen you can drill into.</p>
+      <button id="plan" class="primary" type="button" disabled>Find local data and plan</button>
+      <p id="plan-msg" class="muted small" aria-live="polite"></p>
+    </section>
+
+    <section id="s-settings" hidden>
+      <h2><span class="step">3</span>Review settings</h2>
+      <div id="plan-summary" class="tiles"></div>
+      <p id="detail-reason" class="muted small"></p>
+      <div class="tw"><table id="settings"><thead><tr><th>Setting</th><th>Value</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <details id="hints"><summary>Better local data to swap in</summary><ul></ul></details>
+      <details id="caveats"><summary>Caveats at this level of detail</summary><ul></ul></details>
+      <label class="check"><input type="checkbox" id="accept"> Use placeholders where no local value was found</label>
+      <button id="run" class="primary" type="button">Fetch data and run analysis</button>
+      <p id="run-msg" class="small" aria-live="polite"></p>
+    </section>
+
+    <section id="s-results" hidden>
+      <h2><span class="step">4</span>Results</h2>
+      <ol id="log" class="log small"></ol>
+      <div id="insights"></div>
+      <h3>Hotspots</h3>
+      <p class="muted small">Basins with the most developed land in the future (zoning-case) flood zone. Drill down to re-run one at finer detail.</p>
+      <ol id="hotspots" class="hotspots"></ol>
+      <p class="links"><a id="report-link" target="_blank" rel="noopener">Open full report ↗</a></p>
+    </section>
+  </aside>
+
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" role="img" aria-label="Map for selecting an area"></svg>
+    <div class="mapctl">
+      <button id="zin" type="button" aria-label="Zoom in">+</button>
+      <button id="zout" type="button" aria-label="Zoom out">−</button>
+      <label><input type="checkbox" id="basemap"> Basemap</label>
+    </div>
+    <div class="legend" id="legend" hidden><span class="swatch"></span>Flood depth, zoning case (0 – <span id="vmax"></span> m)</div>
+    <div class="attrib" id="attrib">Boundaries: Natural Earth · Places: GeoNames</div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

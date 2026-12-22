@@ -1,0 +1,287 @@
+{
+ "id": "D3",
+ "sheet": "F-01",
+ "timestamp": "2026-12-12T01:46:49Z",
+ "tool": "drw 0.6.0; shapely 2.2.0; GEOS 3.14.1; pyproj 3.8.0; PROJ 9.8.1",
+ "inputs_hash": "f9294a74055722b80242d305ce8284ee027800f6bbe9864d02768755dba725fe",
+ "file": "sheets/F-01.svg",
+ "sha256": "fa5190b9e6637df0464f00a36c2df797fa540ae6990b78ea5f32ae4bee2fcbb6",
+ "frame": "EPSG:32643",
+ "sources": [
+  {
+   "source": "S1",
+   "sha256": "8aa3062f1a48e5cebc8681b0251fdae86ab7e31ee174a908142d8054e6315e20"
+  },
+  {
+   "source": "S2",
+   "sha256": "e3af3bf41813e9653b1e17ade20360896db34eac622d613ace6729be963459aa"
+  }
+ ],
+ "views": [
+  {
+   "view": "V1",
+   "scale": 100000,
+   "bounds": [
+    265384.7768,
+    2089440.0925,
+    290211.1662,
+    2133698.3849
+   ],
+   "pivot": [
+    277797.9715,
+    2111569.2387
+   ],
+   "paper_mm": [
+    248.264,
+    442.583
+   ],
+   "north_deg": 0.6908,
+   "layers": [
+    {
+     "source": "S1",
+     "layer": "planning_zones",
+     "features": 6,
+     "rule": "match:planning_zones",
+     "drawn": true
+    },
+    {
+     "source": "S1",
+     "layer": "flood_sources",
+     "features": 8930,
+     "rule": "match:flood_sources",
+     "drawn": true,
+     "where": {
+      "field": "case_key",
+      "equals": "present/existing"
+     },
+     "field": "source",
+     "categories": [
+      {
+       "value": "sea",
+       "features": 840
+      },
+      {
+       "value": "both",
+       "features": 847
+      },
+      {
+       "value": "river",
+       "features": 4208
+      },
+      {
+       "value": "rain",
+       "features": 3035
+      }
+     ]
+    },
+    {
+     "source": "S1",
+     "layer": "streams",
+     "features": 27990,
+     "rule": "match:streams",
+     "drawn": true
+    },
+    {
+     "source": "S2",
+     "layer": "waterways",
+     "features": 58,
+     "rule": "match:waterways",
+     "drawn": true,
+     "where": {
+      "field": "name",
+      "one_of": [
+       "Mithi River",
+       "Dahisar River",
+       "Oshiwara River",
+       "Chena River",
+       "Malad Creek",
+       "Manori Creek",
+       "Thane Creek"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "credits": [
+  "Flood sources modelled with hydroplan 0.8 on terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Soils: ISRIC SoilGrids 2.0 (CC BY 4.0). Drains and streams © OpenStreetMap contributors (ODbL).",
+  "Rivers and creeks © OpenStreetMap contributors (ODbL)."
+ ],
+ "restriction": "open",
+ "measures": [
+  {
+   "metric": "scale.standard",
+   "subject": "V1",
+   "value": 100000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.missing",
+   "subject": "V1",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.unknown",
+   "subject": "V1",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.unknown",
+   "subject": "V1",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "layers.empty",
+   "subject": "V1",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "features.small",
+   "subject": "V1",
+   "value": 0.4501,
+   "unit": "share",
+   "max": 0.5,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "geometry.invalid",
+   "subject": "V1",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.area",
+   "subject": "V1",
+   "value": 1.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "frame.distortion",
+   "subject": "V1",
+   "value": 210.3677,
+   "unit": "ppm",
+   "max": 1000.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.placed",
+   "subject": "V1",
+   "value": 5.0,
+   "unit": "labels",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "labels.dropped",
+   "subject": "V1",
+   "value": 2.0,
+   "unit": "labels",
+   "verdict": "warn",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [
+    "S2:waterways:Chena River",
+    "S2:waterways:Malad Creek"
+   ],
+   "hint": "these labels found no room at 1.8 mm clear of every other label and inside the view, and were left off: letter fewer features (the view layer's `labels.where` or `labels.max`), take a larger scale, or shorten the values"
+  },
+  {
+   "metric": "labels.overlapping",
+   "subject": "V1",
+   "value": 0.0,
+   "unit": "labels",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "north.true",
+   "subject": "V1",
+   "value": 0.6908,
+   "unit": "deg clockwise from sheet top",
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "georeference.assumed",
+   "subject": "F-01",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "attribution.complete",
+   "subject": "F-01",
+   "value": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  },
+  {
+   "metric": "colours.distinct",
+   "subject": "F-01",
+   "value": 0.0,
+   "unit": "pairs",
+   "max": 0.0,
+   "verdict": "pass",
+   "basis": "computed",
+   "source": "drw.draw",
+   "offending_ids": [],
+   "hint": ""
+  }
+ ]
+}

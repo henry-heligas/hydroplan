@@ -1,0 +1,77 @@
+{
+  "site": "chicago",
+  "title": "Chicago, Illinois",
+  "run": "out/chicago",
+  "epsg": 32616,
+  "doc": "docs/chicago.md",
+  "intro": "Climate-forward flood screening for Chicago: flooding along the rivers and canals and in low hollows on the lake plain, today and under future climate cases, planning zones, residents in the flood extent, and the checks against FEMA flood zones and the city's July 2023 basement-flooding reports.",
+  "settings": [
+    "Terrain: USGS 3DEP 1/3 arc-second (about 10 m) bare-earth lidar DEM, run at 30 m; analysis CRS was a local equal-area projection, packaged in UTM zone 16N (EPSG:32616).",
+    "100-year 24-hour rainfall 217.7 mm (8.57 in): Illinois State Water Survey Bulletin 75, Northeast section, trend-adjusted to 2017. Baseline warming +1.14 °C (0.92–1.27), the human-induced warming in 2017.",
+    "Stream threshold 15 km² (default 0.25 km²) and flood stage 1 m at 10 km², the best fit to FEMA's 1% zones, with stage–area exponent 0.26; OpenStreetMap rivers, canals, streams and drains burned in.",
+    "No coastal component: Lake Michigan has no sea-level trend, and FEMA maps its hazard as waves on a narrow lakefront strip.",
+    "Climate cases: present day; 2050 central; 2100 upper; high-end (SSP5-8.5, 4.4 °C). Rain rates per °C from ARR 2024. 33 screened CMIP6 models for 2050. Residents from GHS-POP 2020 and HRSL. Results from hydroplan 0.7."
+  ],
+  "validation_summary": [
+    "FEMA 1% flood zones, inside the FIRM panels: CSI 0.10, hit 0.49; the run floods about 4.5 times FEMA's area, over a quarter of it (measured before hydroplan 0.7) in filled hollows that drain only through sewers.",
+    "JRC 100-year within 0.5 km: CSI 0.17.",
+    "City of Chicago 311 'water in basement' reports, 2–8 July 2023 (7,866): 38% within 30 m of the run's flooding against 17% by chance; 52% within 250 m against 31%.",
+    "Des Plaines River, North Branch Chicago River and Sanitary and Ship Canal: model channel along 84–100% of their length."
+  ],
+  "caveats": [
+    "Chicago's flooding is dominated by combined-sewer surcharge and basement flooding, governed by sewers and the Deep Tunnel (TARP), none of which the screening represents.",
+    "The riverine method floods filled hollows at any stage; on this lake plain they are pluvial ponding areas, not river floodplain.",
+    "Depths are not validated.",
+    "311 reports carry reporting bias and are complaint locations, not flood extents."
+  ],
+  "study_licence": "set by the study owner; ask before republishing",
+  "depth_caveat": "Depths not validated; treat as relative.",
+  "validation_notes": {
+    "fema-sfha": "FEMA NFHL 1% flood zones, scored inside the FIRM panels",
+    "jrc-rp100": "JRC GloFAS 100-year river flood depth, riverine component, within 0.5 km",
+    "aqueduct-river-rp100": "WRI Aqueduct 100-year river (~1 km); shows almost no flooding here",
+    "basement-311-2023": "City of Chicago 311 'water in basement' reports, 2–8 July 2023",
+    "osm-waterways": "OpenStreetMap waterways (rivers and canals burned, so partly circular)"
+  },
+  "references": [
+    {
+      "layer": "ref_fema_sfha_1pct",
+      "path": "data/local/chicago/fema/sfha_1pct.geojson",
+      "description": "FEMA 1% annual chance flood zones (SFHA)",
+      "source": "FEMA National Flood Hazard Layer",
+      "licence": "Public domain"
+    },
+    {
+      "layer": "ref_fema_firm_panels",
+      "path": "data/local/chicago/fema/firm_panels.geojson",
+      "description": "FEMA FIRM panel outlines and effective dates",
+      "source": "FEMA National Flood Hazard Layer",
+      "licence": "Public domain"
+    },
+    {
+      "layer": "ref_jrc_rp100_depth",
+      "path": "data/reference/chicago/jrc_rp100_depth.tif",
+      "description": "JRC 100-year river flood depth (m), rivers ≥ 500 km² only",
+      "source": "JRC/CEMS GloFAS flood hazard v2.1",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "layer": "ref_basement_311_2023_07",
+      "path": "data/local/chicago/311/aaf_2023-07.geojson",
+      "description": "311 'water in basement' complaints, 2–8 July 2023, duplicates removed",
+      "source": "City of Chicago Data Portal, dataset v6vf-nfxy",
+      "licence": "City of Chicago Data Portal terms of use (as is; not an open licence)",
+      "caveat": "Complaint locations with reporting bias, not flood extents."
+    },
+    {
+      "layer": "ref_osm_waterways",
+      "path": "data/local/chicago/osm/waterways.geojson",
+      "description": "Mapped rivers, canals, streams and drains",
+      "source": "OpenStreetMap contributors",
+      "licence": "ODbL 1.0 (© OpenStreetMap contributors)"
+    }
+  ],
+  "not_included": [
+    "MWRD Stormwater Inundation Mapping Application results: available on request from MWRD."
+  ]
+}

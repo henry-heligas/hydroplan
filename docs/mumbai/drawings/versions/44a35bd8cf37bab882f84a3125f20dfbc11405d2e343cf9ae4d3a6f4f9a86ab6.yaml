@@ -1,0 +1,6 @@
+# The release of its tool this project runs on. Moving it to another release is the owner's
+# choice: `drw use VERSION --note WHY`. Written by the tool: do not edit it by hand.
+tool: "drw"
+version: "0.6.3"
+chosen: "2026-12-12"
+note: "owner, 2026-12-12: 'show me the maps on black when they're ready'"

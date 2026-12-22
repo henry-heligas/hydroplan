@@ -1,0 +1,90 @@
+{
+ "file": "data/mumbai_hydrology_basemap.gpkg",
+ "sha256": "98fbad6ec115e7c3a596e2ad069019521ce4896d25c34cb6a5fe7fc4c76a69c9",
+ "bytes": 14450688,
+ "made": "2026-12-11",
+ "made_by": {
+  "tool": "urban-morpho-engine",
+  "branch": "mumbai-basemap-land",
+  "commit": "abf6f0c",
+  "streets_by": "the City Connectivity atlas's network code (main; its last commit before the build was 9ec9fa0)"
+ },
+ "area": {
+  "crs": "EPSG:4326",
+  "box": [
+   72.77,
+   18.89,
+   73.0,
+   19.28
+  ],
+  "note": "the hydroplan run's box (lon 72.77-73.00, lat 18.89-19.28)"
+ },
+ "source": {
+  "name": "OpenStreetMap",
+  "licence": "ODbL 1.0, © OpenStreetMap contributors",
+  "extract": "Geofabrik western-zone",
+  "file": "western-zone-latest.osm.pbf",
+  "url": "https://download.geofabrik.de/asia/india/western-zone/western-zone-latest.osm.pbf",
+  "osm_snapshot": "2026-12-11T21:21:20Z",
+  "bytes": 224264352,
+  "sha256": "516e09e085c67b12be007e38529f8f2086ad49d78380219688ef223ac0d72084"
+ },
+ "layers": [
+  {
+   "layer": "streets",
+   "features": 59005,
+   "geometry": "LineString",
+   "tool": "City Connectivity atlas (city_connectivity_atlas, main)",
+   "method": "osm_extract.process_state cut every highway way of the box plus the atlas's 500 m margin; connectivity.graph_local built the atlas's network (network_type drive, simplified, all components kept); one line per street between intersections, undirected, margin kept as in the atlas's street_segments",
+   "notes": "highway, name and length_m as the atlas's street_segments layer"
+  },
+  {
+   "layer": "railways",
+   "features": 1805,
+   "geometry": "LineString",
+   "tool": "urban-morpho-engine (branch mumbai-basemap-land)",
+   "method": "OSMHarvester.fetch_layer(box, 'railways'): railway=rail, subway, light_rail, tram, narrow_gauge; FeatureCurator.process",
+   "notes": "whole ways with a point in the box"
+  },
+  {
+   "layer": "coastline",
+   "features": 78,
+   "geometry": "LineString",
+   "tool": "urban-morpho-engine (branch mumbai-basemap-land)",
+   "method": "OSMHarvester.fetch_layer(box, 'water_boundaries') rows with natural=coastline; FeatureCurator.process",
+   "notes": "whole ways with a point in the box; OSM draws land on the left; closed ways (islands) given as their outlines"
+  },
+  {
+   "layer": "water_bodies",
+   "features": 617,
+   "geometry": "Polygon",
+   "tool": "urban-morpho-engine (branch mumbai-basemap-land)",
+   "method": "OSMHarvester.fetch_layer(box, 'water_boundaries') polygons with natural=water or waterway=riverbank; FeatureCurator.process",
+   "notes": "whole features with a point in the box; 1 non-polygon rows left out"
+  },
+  {
+   "layer": "sea",
+   "features": 1,
+   "geometry": "Polygon",
+   "tool": "urban-morpho-engine (branch mumbai-basemap-land)",
+   "method": "src/morphology/sea.py sea_layer(water_boundaries, box): the water side of the coastline within the box",
+   "notes": "exactly the box"
+  },
+  {
+   "layer": "land",
+   "features": 12,
+   "geometry": "Polygon",
+   "tool": "urban-morpho-engine (branch mumbai-basemap-land)",
+   "method": "src/morphology/sea.py land_layer(sea, box): the box less the sea",
+   "notes": "exactly the box; inland water included"
+  }
+ ],
+ "reproduce": {
+  "exact": "The GeoPackage is the build: a copy whose sha256 is the one above is exact.",
+  "again": [
+   "The input: a copy of the extract named under source with that sha256 is exact. Geofabrik replaces its -latest file every day, so once it has moved on only a saved copy is; without one, OpenStreetMap's full-history planet file cut to the box as of osm_snapshot comes closest.",
+   "The build was not kept as one script: each layer's method is under layers, as the GeoPackage's own layer_sources table records it. Run those methods of the urban-morpho-engine at the commit above (and the atlas's network code for the streets) on the extract, cut to the box, and compare layer by layer, feature counts first.",
+   "Newer: the same build on a current extract. Say it is newer, and give its snapshot time and sha256."
+  ]
+ }
+}
