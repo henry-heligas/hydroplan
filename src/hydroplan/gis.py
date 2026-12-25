@@ -359,12 +359,13 @@ def _categorized(attr: str, cats: list[tuple[object, str, str]], symbol, levels:
                 f'enableorderby="0"><categories>{c}</categories><symbols>{s}</symbols></renderer-v2>')
 
 
-def _graduated(attr: str, ranges: list[tuple[float, float, str]], symbols: list[str]) -> str:
-    """``ranges`` = [(lower, upper, label)], one symbol each."""
+def _graduated(attr: str, ranges: list[tuple[float, float, str]], symbols: list[str], levels: bool = False) -> str:
+    """``ranges`` = [(lower, upper, label)], one symbol each. With ``levels``, QGIS draws the symbols' layers in order
+    of their pass rather than feature by feature."""
     r = "".join(f'<range lower="{lo}" upper="{hi}" label="{escape(lbl)}" symbol="{i}" render="true"/>'
                 for i, (lo, hi, lbl) in enumerate(ranges))
     return _qml(f'<renderer-v2 type="graduatedSymbol" attr="{attr}" graduatedMethod="GraduatedColor" forceraster="0" '
-                f'symbollevels="0" enableorderby="0"><ranges>{r}</ranges><symbols>{"".join(symbols)}</symbols></renderer-v2>')
+                f'symbollevels="{int(levels)}" enableorderby="0"><ranges>{r}</ranges><symbols>{"".join(symbols)}</symbols></renderer-v2>')
 
 
 def _single(symbol: str) -> str:
@@ -459,6 +460,28 @@ STREET_CLASSES: list[tuple[str, tuple[str, ...], float, int | None]] = [
 RAIL_WIDTH_M = 6.0
 RAIL_DASH_M = (60.0, 40.0)
 CHANNEL_MIN_MM = 0.15  # assumption: display choice, the thinnest the model's channels draw, in mm
+# assumption: display choices for the model's channels by Strahler order, taken from the owner's own drawings of
+# channels by Strahler order (9 December 2026: "more hierarchical/weighted for strahler order"). The tone deepens with
+# the order as on the portfolio's axonometric (orders 1 to 4; a higher order takes the deepest). The width grows evenly
+# with the order as on the portfolio's boards and sections: 0.2 + 0.15 x order, in points. On the map the width is
+# metres on the ground, scaled so that order 1 is one grid cell wide (the run leaves its channel cells out of the flood
+# sources, and a channel narrower than its cell would leave a dry line down a flooded river); the boards' width in
+# points is the least a channel draws, so the orders still read when one zooms out. Higher orders draw on top, as the
+# owner's own QGIS transit styles draw the busiest routes over the rest.
+CHANNEL_TONES = ("#9ec3cf", "#76a9b9", "#4f8fa2", "#2a6a7d")
+CHANNEL_WIDTH_PT = (0.2, 0.15)  # (base, step per order)
+PT_MM = 25.4 / 72  # definition: one typographic point in millimetres
+# assumption: display choice, street names borrowed from urban-morpho-engine's style library (streets_edges_labels.qml):
+# 10 m tall on the ground in #323232, on a 2 m halo of #fafafa, laid along the line, so they grow with the streets,
+# which are drawn in metres on the ground too. Two changes: a street split at every junction is named once (its lines
+# merge by name, as the water's do); and a name smaller than STREET_LABEL_MIN_PX on the screen is not drawn, so the
+# names come in from about 1:7,500 instead of crowding a whole city. Water names win where the two collide.
+STREET_LABEL_M = 10.0
+STREET_LABEL_HALO_M = 2.0
+STREET_LABEL_INK = "#323232"
+STREET_LABEL_HALO = "#fafafa"
+STREET_LABEL_MIN_PX = 5
+STREET_LABEL_PRIORITY = 3  # QGIS label priority, 0 to 10; the water's are 5
 
 
 def _scale_mm(min_mm: float) -> str:
@@ -467,15 +490,15 @@ def _scale_mm(min_mm: float) -> str:
 
 
 def _line_m(colour: str, width_m: float, min_mm: float = MIN_LINE_MM, dash_m: tuple[float, float] | None = None,
-            cap: str = "flat", name: str = "0", opacity: float = 1.0) -> str:
-    """A line whose width (and dash) are metres on the ground."""
+            cap: str = "flat", name: str = "0", opacity: float = 1.0, level: int = 0) -> str:
+    """A line whose width (and dash) are metres on the ground; ``level`` is its pass when symbol levels are on."""
     o = _opts(line_color=_rgba(colour), line_style="solid", line_width=f"{width_m}",
               line_width_unit="RenderMetersInMapUnits", width_map_unit_scale=_scale_mm(min_mm),
               capstyle=cap, joinstyle="round", use_custom_dash="1" if dash_m else "0",
               customdash=";".join(f"{d:g}" for d in dash_m) if dash_m else "5;2",
               customdash_unit="RenderMetersInMapUnits", customdash_map_unit_scale="3x:0,0,0,0,0,0")
     return (f'<symbol type="line" name="{name}" alpha="{opacity}" clip_to_extent="1" force_rhr="0">'
-            f'{_layer("SimpleLine", o)}</symbol>')
+            f'{_layer("SimpleLine", o, level)}</symbol>')
 
 
 def _plain_fill(colour: str, name: str = "0") -> str:
@@ -507,7 +530,29 @@ def street_style() -> str:
     for label, classes, width, denom in STREET_CLASSES:
         where = f'"highway" IN ({_sql_list(classes)})' if classes else f'"highway" NOT IN ({_sql_list(named)})'
         rules.append((where, label, _line_m(CONTEXT_GREY, width, opacity=CONTEXT_OPACITY), denom))
-    return _rules(rules)
+    labeling = (
+        '<labeling type="simple"><settings calloutType="simple">'
+        f'<text-style fieldName="name" isExpression="0" fontSize="{STREET_LABEL_M:g}" '
+        'fontSizeUnit="RenderMetersInMapUnits" fontSizeMapUnitScale="3x:0,0,0,0,0,0" fontItalic="0" '
+        f'textColor="{_rgba(STREET_LABEL_INK)}" textOpacity="1" fontWeight="50" multilineHeight="1" capitalization="0">'
+        f'<text-buffer bufferDraw="1" bufferSize="{STREET_LABEL_HALO_M:g}" bufferSizeUnits="RenderMetersInMapUnits" '
+        f'bufferSizeMapUnitScale="3x:0,0,0,0,0,0" bufferColor="{_rgba(STREET_LABEL_HALO)}" bufferOpacity="1" '
+        'bufferNoFill="1" bufferJoinStyle="128"/></text-style>'
+        '<text-format wrapChar="" multilineAlign="0" autoWrapLength="0" plussign="0"/>'
+        f'<placement placement="2" placementFlags="9" dist="0" distUnits="MM" repeatDistance="0" '
+        f'priority="{STREET_LABEL_PRIORITY}" overrunDistance="0"/>'
+        '<rendering scaleVisibility="0" mergeLines="1" obstacle="1" labelPerPart="0" displayAll="0" '
+        'upsidedownLabels="0" limitNumLabels="0" minFeatureSize="0" drawLabels="1" fontLimitPixelSize="1" '
+        f'fontMinPixelSize="{STREET_LABEL_MIN_PX}" fontMaxPixelSize="10000"/>'
+        "</settings></labeling>")
+    return _with_labeling(_rules(rules), labeling)
+
+
+def _with_labeling(qml: str, labeling: str) -> str:
+    """``qml`` with a <labeling> element added and its labels switched on."""
+    head, tail = qml.rsplit("</qgis>", 1)
+    head = head.replace('styleCategories="Symbology"', 'styleCategories="Symbology|Labeling" labelsEnabled="1"', 1)
+    return f"{head}{labeling}</qgis>{tail}"
 
 
 def water_labels(qml: str, where: str, field: str = "name") -> str:
@@ -526,9 +571,7 @@ def water_labels(qml: str, where: str, field: str = "name") -> str:
         '<rendering scaleVisibility="0" mergeLines="1" obstacle="1" labelPerPart="0" displayAll="0" '
         'upsidedownLabels="0" limitNumLabels="0" minFeatureSize="0" drawLabels="1"/>'
         "</settings></rule></rules></labeling>")
-    head, tail = qml.rsplit("</qgis>", 1)
-    head = head.replace('styleCategories="Symbology"', 'styleCategories="Symbology|Labeling" labelsEnabled="1"', 1)
-    return f"{head}{labeling}</qgis>{tail}"
+    return _with_labeling(qml, labeling)
 
 
 def channel_style(cell_m: float) -> str:
@@ -536,6 +579,20 @@ def channel_style(cell_m: float) -> str:
     the flood sources (the stage is set through each cell's drainage cell, and a channel cell has none), so without
     them a flooded river would show a dry line down its middle."""
     return _single(_line_m(FLOOD_SOURCES["river"][0], cell_m, min_mm=CHANNEL_MIN_MM, cap="round"))
+
+
+def strahler_channel_style(cell_m: float, orders: list[int]) -> str:
+    """The model's channels weighted and toned by Strahler order (CHANNEL_TONES, CHANNEL_WIDTH_PT): one class for each
+    order in ``orders``, order 1 one grid cell wide, the highest order drawn on top."""
+    base, step = CHANNEL_WIDTH_PT
+    ranges, symbols = [], []
+    for i, o in enumerate(sorted(set(orders)) or [1]):
+        pt = base + step * o
+        tone = CHANNEL_TONES[min(o, len(CHANNEL_TONES)) - 1]
+        ranges.append((o - 0.5, o + 0.5, f"Order {o}"))
+        symbols.append(_line_m(tone, cell_m * pt / (base + step), min_mm=round(pt * PT_MM, 3), cap="round",
+                               name=str(i), level=o))
+    return _graduated("strahler", ranges, symbols, levels=True)
 
 
 # The ground and context styles a package reference may name ("style" in its config): (QML, place), where "ground"

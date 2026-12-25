@@ -155,15 +155,43 @@ def test_package_opens_as_a_grouped_qgis_project(run_dir, tmp_path):
              if n.getAttribute("checked") == "Qt::Checked"]
     assert shown == ["Present day (present/existing)"]  # one case at a time, today's first
     assert doc.getElementsByTagName("authid")[0].firstChild.data == "EPSG:32618"
+    for m in doc.getElementsByTagName("maplayer"):  # QGIS reads a layer's CRS only inside <srs>; bare, it has none
+        srs = [n for n in m.childNodes if n.nodeName == "srs"]
+        if m.getAttribute("geometry") == "No geometry":
+            assert not srs
+        else:
+            assert srs[0].getElementsByTagName("authid")[0].firstChild.data == "EPSG:32618", m.getAttribute("id")
+    props = doc.getElementsByTagName("properties")[0]
+    measure = {n.nodeName: n.firstChild.data for tag in ("Measure", "Measurement")
+               for n in props.getElementsByTagName(tag)[0].childNodes}
+    assert measure == {"Ellipsoid": "EPSG:7030", "DistanceUnits": "meters", "AreaUnits": "ha"}
+    # The model's channels, weighted and toned by Strahler order, order 1 one grid cell wide, the highest on top
+    con = sqlite3.connect(out / "demo.gpkg")
+    orders = sorted(o for (o,) in con.execute("SELECT DISTINCT strahler FROM streams WHERE strahler > 0"))
+    cell_m = json.loads(dict(con.execute("SELECT key, value FROM handoff_meta").fetchall())["cell_m"])
+    streams = next(m for m in doc.getElementsByTagName("maplayer")
+                   if m.getElementsByTagName("datasource")[0].firstChild.data.endswith("layername=streams"))
+    renderer = next(n for n in streams.childNodes if n.nodeName == "renderer-v2")  # the drawn style, not the menu's
+    assert (renderer.getAttribute("type"), renderer.getAttribute("attr")) == ("graduatedSymbol", "strahler")
+    assert renderer.getAttribute("symbollevels") == "1" and len(orders) >= 2
+    assert [r.getAttribute("label") for r in renderer.getElementsByTagName("range")] == [f"Order {o}" for o in orders]
+    widths, passes = [], []
+    for sym in renderer.getElementsByTagName("symbols")[0].getElementsByTagName("symbol"):
+        opts = {o.getAttribute("name"): o.getAttribute("value") for o in sym.getElementsByTagName("Option")}
+        assert opts["line_width_unit"] == "RenderMetersInMapUnits"
+        widths.append(float(opts["line_width"]))
+        passes.append(int(sym.getElementsByTagName("layer")[0].getAttribute("pass")))
+    assert widths[0] == pytest.approx(cell_m) and widths == sorted(set(widths)) and passes == sorted(set(passes))
+    assert '<map-layer-style name="one grid cell wide">' in text
+    stored = con.execute("SELECT styleQML FROM layer_styles WHERE f_table_name = 'streams'").fetchone()[0]
+    assert 'attr="strahler"' in stored and 'symbollevels="1"' in stored  # the GeoPackage alone draws them the same
     rights = {m.getElementsByTagName("rights")[0].firstChild.data for m in doc.getElementsByTagName("maplayer")}
     assert rights == {"Terrain: a test DEM. Soils: a test map."}  # every layer carries the run's credit
-    props = doc.getElementsByTagName("properties")[0]
     label = props.getElementsByTagName("CopyrightLabel")[0].getElementsByTagName("Label")[0].firstChild.data
     assert label == "Terrain: a test DEM.\nSoils: a test map."
     assert props.getElementsByTagName("NorthArrow")[0].getElementsByTagName("SvgPath")[0].firstChild.data.startswith("base64:")
     readme = (out / "README.md").read_text()
     assert "## Open the map" in readme and "- Terrain: a test DEM.\n- Soils: a test map." in readme
-    con = sqlite3.connect(out / "demo.gpkg")
     assert "Credit: Terrain: a test DEM." in con.execute(
         "SELECT description FROM gpkg_contents WHERE table_name = 'flood_sources'").fetchone()[0]
     assert con.execute("SELECT count(*) FROM layer_styles WHERE update_time NOT LIKE '____-__-__T%Z'").fetchone() == (0,)
@@ -198,6 +226,9 @@ def test_package_from_a_run_geopackage_alone(run_dir, tmp_path):
     assert licences["flood_sources"] == "CC BY 4.0" and licences["base_roads"] == "ODbL 1.0"
     styled = dict(con.execute("SELECT f_table_name, styleQML FROM layer_styles").fetchall())
     assert 'labelsEnabled="1"' in styled["ref_rivers"] and "RuleRenderer" in styled["base_roads"]
+    # street names as urban-morpho-engine draws them, in metres on the ground, not drawn while too small to read
+    assert 'fieldName="name"' in styled["base_roads"] and 'fontSizeUnit="RenderMetersInMapUnits"' in styled["base_roads"]
+    assert 'fontLimitPixelSize="1"' in styled["base_roads"]
     text, doc = _project(out / "demo.qgz")
     order = [g.getAttribute("name") for g in doc.getElementsByTagName("layer-tree-group") if g.getAttribute("name")]
     assert order.index("Streets and railways") < order.index("Where the flooding comes from") < order.index("Ground")

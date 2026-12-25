@@ -33,7 +33,7 @@
     "The terrain decides how far the sea reaches. On this surface model, which keeps buildings, the sea floods 35% less land today than on a bare-earth model (FABDEM), while flooded land in all differs by 6%. Quote the sea's reach as a range between the two (see the study write-up).",
     "The sea level is the largest uncertainty. Plausible 100-year levels run from 1.9 m (mean high water springs) to about 3.4 m or more.",
     "Street-scale waterlogging at subways and junctions depends on drains, pumps and outfalls locked by the tide. This method does not represent them.",
-    "The run leaves its own channel cells out of the flood layers. The map draws the model's channels over them in the rivers' colour."
+    "The run leaves its own channel cells out of the flood layers. The map draws the model's channels over them, at least one grid cell wide and wider with each Strahler order."
   ],
   "depth_caveat": "River depths are not validated, so the split between Conserve (deep) and Adapt (shallow) should not be read literally.",
   "map": {

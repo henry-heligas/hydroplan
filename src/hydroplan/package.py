@@ -40,7 +40,15 @@ from datetime import datetime, timezone
 import numpy as np
 
 from . import __version__, qgis, spec
-from .gis import VECTOR_STYLES, basemap_styles, channel_style, raster_style, water_labels, write_gpkg_styles
+from .gis import (
+    VECTOR_STYLES,
+    basemap_styles,
+    channel_style,
+    raster_style,
+    strahler_channel_style,
+    water_labels,
+    write_gpkg_styles,
+)
 
 RESULT_LAYERS = {
     "planning_zones": "Planning zones under the zoning case (code 1-6; see docs/output-format.md)",
@@ -419,6 +427,9 @@ def build_package(config: dict, out_dir: str, progress=None) -> dict:
     # ---- the map --------------------------------------------------------------------------------------
     say("QGIS project")
     credits = _credits(config, catalog)
+    channels = _channel_styles(gpkg, float(summary["cellsize_m"]))
+    if channels:  # the GeoPackage opened alone draws the channels as the map does
+        write_gpkg_styles(gpkg, {"streams": next(iter(channels.values()))})
     project = _project(config, gpkg, catalog, roles, float(summary["cellsize_m"]), epsg, bbox, drawn, credits)
     qgis.embed_project(gpkg, site, project, created[:19])
     qgis.write_qgz(os.path.join(out_dir, f"{site}.qgz"), site, project)
@@ -470,6 +481,19 @@ def _credits(config: dict, catalog: list[dict]) -> list[str]:
     return lines
 
 
+def _channel_styles(gpkg: str, cell_m: float) -> dict[str, str]:
+    """The styles of the model's channels on the map, the one drawn first: by Strahler order, for the orders the
+    package holds; and one grid cell wide in the rivers' flood colour. Empty if the package has no streams."""
+    con = sqlite3.connect(gpkg)
+    try:
+        if not con.execute("SELECT 1 FROM gpkg_contents WHERE table_name = 'streams'").fetchone():
+            return {}
+        orders = [o for (o,) in con.execute("SELECT DISTINCT strahler FROM streams WHERE strahler > 0")]
+    finally:
+        con.close()
+    return {"by Strahler order": strahler_channel_style(cell_m, orders), "one grid cell wide": channel_style(cell_m)}
+
+
 # The map's groups, top of the layer list first; a style named here is one of gis.basemap_styles().
 OVER_ORDER = ("railways", "streets")
 GROUND_ORDER = ("waterways", "coastline", "water", "sea", "land")
@@ -509,8 +533,8 @@ def _project(config: dict, gpkg: str, catalog: list[dict], roles: dict, cell_m: 
         groups.append(qgis.Group("Streets and railways", [layer(n, titles[n], {"default": drawn[n][0]}) for n in over]))
     drainage = []
     if "streams" in rows:
-        drainage.append(layer("streams", "Streams and drains, as the model traces them",
-                              {"channels": channel_style(cell_m), "by Strahler order": VECTOR_STYLES["streams"]}))
+        drainage.append(layer("streams", "Streams and drains by Strahler order, as the model traces them",
+                              _channel_styles(gpkg, cell_m)))
     if "basins" in rows:
         drainage.append(layer("basins", "Basins", {"default": VECTOR_STYLES["basins"]}, visible=False))
     if drainage:

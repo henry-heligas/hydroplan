@@ -113,19 +113,40 @@ def _maplayer(layer_id: str, layer: Layer, gpkg_name: str, srs: str) -> str:
                f'<map-layer-style name={quoteattr(current or "default")}/>{others}</map-layer-style-manager>')
     return (f"<maplayer {attr_text}><id>{layer_id}</id>"
             f"<datasource>{escape(_source(gpkg_name, layer))}</datasource>"
-            f"<layername>{escape(layer.title)}</layername>{srs if layer.geometry else ''}{_metadata(layer)}"
+            f"<layername>{escape(layer.title)}</layername>{f'<srs>{srs}</srs>' if layer.geometry else ''}"
+            f"{_metadata(layer)}"
             f'<provider encoding="UTF-8">ogr</provider>{manager}{inner}</maplayer>')
 
 
 def _srs(wkt: str, authid: str) -> str:
-    # The project reader ignores a CRS given only by authid, so the WKT goes in as well
-    return f"<spatialrefsys><wkt>{escape(wkt)}</wkt><authid>{escape(authid)}</authid></spatialrefsys>"
+    """A CRS as QGIS writes one. It goes inside the element that names what it is the CRS of: <srs> for a layer,
+    <projectCrs>, <destinationsrs> or <DefaultViewExtent> for the project. A layer's given bare is not read, and the
+    layer opens with no CRS. The project reader ignores a CRS given only by authid, so the WKT goes in as well."""
+    name = re.match(r'\s*\w+\["([^"]*)"', wkt)
+    description = f"<description>{escape(name.group(1))}</description>" if name else ""
+    return f"<spatialrefsys><wkt>{escape(wkt)}</wkt><authid>{escape(authid)}</authid>{description}</spatialrefsys>"
+
+
+def ellipsoid_of(wkt: str) -> str:
+    """The ellipsoid QGIS measures on, from a CRS's WKT: its authority code (EPSG:7030 for WGS 84), else its two
+    axes ("PARAMETER:a:b"), else "NONE", which measures on the plane."""
+    m = re.search(r'(?:SPHEROID|ELLIPSOID)\["[^"]*",\s*([0-9.eE+-]+),\s*([0-9.eE+-]+)(?:,\s*LENGTHUNIT\[[^\]]*\])?'
+                  r'(?:,\s*(?:AUTHORITY|ID)\["(\w+)",\s*"?(\w+)"?\])?', wkt)
+    if not m:
+        return "NONE"
+    a, rf, auth, code = m.groups()
+    if auth and code:
+        return f"{auth}:{code}"
+    a, rf = float(a), float(rf)
+    return f"PARAMETER:{a:.6f}:{a * (1 - 1 / rf) if rf else a:.6f}"
 
 
 def build_project_xml(title: str, gpkg_name: str, groups: list[Group], crs_wkt: str, crs_authid: str,
-                      extent: tuple[float, float, float, float], abstract: str = "", credit: str = "") -> str:
+                      extent: tuple[float, float, float, float], abstract: str = "", credit: str = "",
+                      area_unit: str = "ha") -> str:
     """The .qgs text. ``groups`` run from the top of the layer list (drawn last, on top) down; ``extent`` is in the
-    project CRS; ``credit`` goes on the map as QGIS's copyright label, bottom left."""
+    project CRS; ``credit`` goes on the map as QGIS's copyright label, bottom centre. QGIS measures on the CRS's
+    ellipsoid, in metres, and areas in ``area_unit`` (QGIS's code: "ha", "m2", "km2")."""
     srs = _srs(crs_wkt, crs_authid)
     maplayers, tree = [], []
     for gi, group in enumerate(groups):
@@ -159,7 +180,10 @@ def build_project_xml(title: str, gpkg_name: str, groups: list[Group], crs_wkt: 
         f"<projectlayers>{''.join(maplayers)}</projectlayers>"
         # QGIS reads <projectCrs> only when ProjectionsEnabled is set
         '<properties><Paths><Absolute type="bool">false</Absolute></Paths>'
-        f'<SpatialRefSys><ProjectionsEnabled type="int">1</ProjectionsEnabled></SpatialRefSys>{credit_props}</properties>'
+        f'<SpatialRefSys><ProjectionsEnabled type="int">1</ProjectionsEnabled></SpatialRefSys>'
+        f'<Measure>{_entry("Ellipsoid", "QString", ellipsoid_of(crs_wkt))}</Measure>'
+        f'<Measurement>{_entry("DistanceUnits", "QString", "meters")}{_entry("AreaUnits", "QString", area_unit)}'
+        f'</Measurement>{credit_props}</properties>'
         f"<projectMetadata><identifier></identifier><parentidentifier></parentidentifier><language></language>"
         f"<type></type><title>{escape(title)}</title><abstract>{escape(abstract)}</abstract><links/>"
         f"<author>hydroplan</author></projectMetadata>"

@@ -19,8 +19,9 @@ The package version and the output format version are separate. See [docs/output
 - **A package opens as a map.** `hydroplan package` writes `<site>.qgz`, a QGIS project of the package, and stores the
   same project in `<site>.gpkg`. Its layers are grouped (streets over the flooding; the model's drainage; where the
   flooding comes from, one case at a time; flood extents; planning zones; the ground), on the City Connectivity
-  paper's quiet ground, with street and railway widths in metres on the ground as urban-morpho-engine's style library
-  draws them. It carries the print portfolio's north mark and a scale bar as QGIS decorations. See docs/handoff.md,
+  paper's quiet ground, with street and railway widths and street names in metres on the ground as
+  urban-morpho-engine's style library draws them. The model's channels are weighted and toned by Strahler order, as
+  the owner's own drawings of channels are. Every layer carries its CRS, and QGIS measures on its ellipsoid. It carries the print portfolio's north mark and a scale bar as QGIS decorations. See docs/handoff.md,
   "The map".
 - **Credits in the data.** A config gives the credit lines of the run (`"attribution"`) and of each reference. They go
   into every layer's metadata, the map, `layer_catalog`, each table's GeoPackage description and the README's
