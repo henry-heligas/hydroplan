@@ -1,6 +1,6 @@
 # Displacement by disasters: the global picture
 
-The site pages count how many times floods and storms have forced people to leave their homes. This page explains where those numbers come from and what they can and can't tell you. Compiled in October 2026; figures are from the sources linked, and the yearly splits by hazard were added up from IDMC's event file saved in `data/reference/idmc/`.
+The Mumbai study's [displacement page](mumbai.md) counts how many times floods and storms have forced people to leave their homes. This page explains where those numbers come from and what they can and can't tell you. Compiled in October 2026; figures are from the sources linked, and the yearly splits by hazard were added up from IDMC's event file saved in `data/reference/idmc/`.
 
 ## What IDMC is
 
@@ -27,7 +27,7 @@ Earthquakes made up most of the rest in 2025 (2.4 million), with wildfires at 0.
 - **Movements, not people.** A family that evacuates before a typhoon and again after a second one counts twice. The yearly totals can't be read as "people displaced".
 - **Pre-emptive evacuations are included.** Good early warning raises the number. IDMC counted 2.4 million pre-emptive evacuations in 2025, mostly in Chile and Cuba, and calls this "a significant underestimate" because many countries don't report them separately. [GRID 2026](https://www.internal-displacement.org/global-report/grid2026/)
 - **Typhoon floods count as storms.** IDMC files an event under its trigger, so river flooding caused by a typhoon is "storm". "Flood" means floods without a named storm, such as monsoon rain.
-- **Figures are mostly national or provincial.** City-level numbers exist only when a local agency reported one, so the site pages often can't say how many movements happened in the city itself.
+- **Figures are mostly national or provincial.** City-level numbers exist only when a local agency reported one, so a study often can't say how many movements happened in the city itself.
 - **Reporting is uneven.** Countries with active disaster agencies, like the Philippines, report every evacuation, while small events in other places may be missing. Provisional IDU figures can change before the annual GIDD release.
 
 ## Getting the data

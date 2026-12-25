@@ -24,6 +24,18 @@ Documentation:
 - [`docs/architecture.md`](docs/architecture.md): modules, data flow, design choices and how to change the output format.
 - [`CHANGELOG.md`](CHANGELOG.md)
 
+## The Mumbai demo
+
+One study is published with the code: Mumbai ([docs/mumbai.md](docs/mumbai.md), and [in plain language](docs/pages/mumbai.md)). Its results come as a map for QGIS. Download `mumbai-demo.zip` from this repository's Releases page, unzip it and open `mumbai.qgz` in QGIS 3.34 or later. The map shows where a 100-year flood comes from today, in 2050, in 2100 and in a high-end case, over the city's streets, railways and rivers. Its README lists every layer with its source, licence and credit. The study's own results are CC BY 4.0; the OpenStreetMap layers are under the ODbL.
+
+> A screening for teaching and early planning, made with free global data and an open tool. It hasn't been reviewed by a professional hydrologist or engineer. It doesn't replace an engineering flood study or an official flood map, and it shouldn't be used to decide about a single property, insurance or what to do in a flood. In a flood, follow the warnings of the India Meteorological Department and the Brihanmumbai Municipal Corporation.
+
+The same release holds the study's frozen data, the files its drawings and this map were made from, with a recipe for each. Unzip it into `docs/mumbai/data/` to build the demo again:
+
+```bash
+uv run hydroplan package handoff/configs/mumbai-demo.json --out handoff/mumbai-demo
+```
+
 ## Install and run
 
 ```bash
@@ -201,9 +213,10 @@ In QGIS, add a PostGIS connection (host `127.0.0.1`, port `5433`, database and u
   - a `layer_catalog` (description, source, licence and caveat for every layer)
   - `validation_scores` and `handoff_meta`
 - **`rasters/`:** every run raster as a GeoTIFF.
-- **A `README.md`** with set-up, validation and caveats.
+- **`<site>.qgz`:** the map, a QGIS project of the package with its layers styled and grouped over a light basemap. The same project is stored in the GeoPackage.
+- **A `README.md`** with how to open the map, set-up, validation, caveats and credits.
 
-Configs for the public studies are in `handoff/configs/`. A client project's config stays in the project's own folder and is passed by path. See [docs/handoff.md](docs/handoff.md).
+Configs for the public study are in `handoff/configs/`. A client project's config stays in the project's own folder and is passed by path. See [docs/handoff.md](docs/handoff.md).
 
 ## Comparing with other flood maps
 
@@ -232,7 +245,7 @@ Two related checks use other kinds of local evidence:
 - `hydroplan compare-points` tests recorded flood locations. It reports the share with modelled flooding nearby against the share expected by chance.
 - `hydroplan compare-network` tests mapped gullies and drains. It reports the share of their length with a model channel and flooding nearby, by name.
 
-Outputs go to `<run>/compare/<name>/`: `metrics.json`, and an agreement raster per case (both, run only, reference only) with a QGIS style. See the study sites [docs/cagayan-de-oro.md](docs/cagayan-de-oro.md), [docs/san-diego-tijuana.md](docs/san-diego-tijuana.md) and [docs/mumbai.md](docs/mumbai.md), with a comparison across these three, and a Philippine urban suite: [docs/metro-manila.md](docs/metro-manila.md), [docs/cebu-city.md](docs/cebu-city.md) and [docs/davao-city.md](docs/davao-city.md), and Chicago ([docs/chicago.md](docs/chicago.md)), where the river method meets a sewered city. For non-specialists: [docs/overview.md](docs/overview.md) (the seven studies in plain language), [docs/glossary.md](docs/glossary.md), [docs/climate-models.md](docs/climate-models.md) (where climate modelling stands) [docs/context/](docs/context/) (existing local climate initiatives and the global picture) and [docs/displacement/](docs/displacement/) (IDMC displacement records). [docs/cloudburst.md](docs/cloudburst.md) describes the cloudburst (bluespot) screening and its first tests; [docs/local-knowledge.md](docs/local-knowledge.md) covers the hub's form for local knowledge and how accepted entries feed the runs; [docs/population.md](docs/population.md) explains the count of residents in the flood extent (`region run --population NAME=PATH`, `--informal PATH[:FIELD]`, `tools/fetch_population.py`) and its caveats for informal and very dense settlements. `tools/site_pages/build.py` builds the interactive study pages from all of these. `tools/fetch_reference_data.py` fetches open reference maps for any area: JRC GloFAS river hazard, WRI Aqueduct, and the UNOSAT Beryl extent.
+Outputs go to `<run>/compare/<name>/`: `metrics.json`, and an agreement raster per case (both, run only, reference only) with a QGIS style. See the study site, [docs/mumbai.md](docs/mumbai.md). For non-specialists: [docs/pages/mumbai.md](docs/pages/mumbai.md) (the study in plain language), [docs/glossary.md](docs/glossary.md), [docs/climate-models.md](docs/climate-models.md) (where climate modelling stands) [docs/context/](docs/context/) (existing local climate initiatives and the global picture) and [docs/displacement/](docs/displacement/) (IDMC displacement records). [docs/cloudburst.md](docs/cloudburst.md) describes the cloudburst (bluespot) screening and its first test; [docs/population.md](docs/population.md) explains the count of residents in the flood extent (`region run --population NAME=PATH`, `--informal PATH[:FIELD]`, `tools/fetch_population.py`) and its caveats for informal and very dense settlements. `tools/fetch_reference_data.py` fetches open reference maps for any area: JRC GloFAS river hazard, WRI Aqueduct, and the UNOSAT Beryl extent.
 
 ## Climate-model ensembles
 
@@ -298,4 +311,4 @@ The bundled gazetteer is rebuilt with `tools/build_gazetteer.py` (instructions i
 
 ## Licence
 
-The code is MIT-licensed ([LICENSE](LICENSE)). Maps and results drawn from third-party data also carry their sources' terms, credited on each study page and in [docs/handoff.md](docs/handoff.md#licences).
+The code is MIT-licensed ([LICENSE](LICENSE)). The Mumbai study's own results are CC BY 4.0. Maps and results drawn from third-party data also carry their sources' terms, credited in [docs/mumbai.md](docs/mumbai.md), in the demo's README and in [docs/handoff.md](docs/handoff.md#licences).

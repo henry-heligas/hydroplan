@@ -115,3 +115,109 @@ def test_package_keeps_flood_source_codes_whole(run_dir, tmp_path):
             codes = r.read(1, masked=True).compressed()
         assert set(np.unique(codes)) <= {0, 1, 2, 3, 4}, p.name  # categories, not interpolated between them
         assert (codes > 0).any() and p.with_suffix(".qml").exists(), p.name
+
+
+def _project(path):
+    """The .qgs text of a .qgz, or of the project stored in a GeoPackage."""
+    import io
+    import xml.dom.minidom
+    import zipfile
+
+    if str(path).endswith(".gpkg"):
+        con = sqlite3.connect(path)
+        name, content = con.execute("SELECT name, content FROM qgis_projects").fetchone()
+        data = bytes.fromhex(content)
+    else:
+        name, data = path.stem, path.read_bytes()
+    text = zipfile.ZipFile(io.BytesIO(data)).read(f"{name}.qgs").decode()
+    return text, xml.dom.minidom.parseString(text.split("\n", 1)[1])
+
+
+@pytest.mark.filterwarnings("ignore::rasterio.errors.NotGeoreferencedWarning")
+def test_package_opens_as_a_grouped_qgis_project(run_dir, tmp_path):
+    cfg = {**_base_cfg(run_dir), "attribution": ["Terrain: a test DEM.", "Soils: a test map."]}
+    out = tmp_path / "pkg"
+    build_package(cfg, str(out))
+    text, doc = _project(out / "demo.qgz")
+    assert text == _project(out / "demo.gpkg")[0]  # the same project beside the GeoPackage and inside it
+    ids = [n.getAttribute("id") for n in doc.getElementsByTagName("layer-tree-layer")]
+    maplayer_ids = [m.getElementsByTagName("id")[0].firstChild.data for m in doc.getElementsByTagName("maplayer")]
+    assert ids == maplayer_ids and len(set(ids)) == len(ids)
+    assert all(len(i) > 10 for i in ids)  # QGIS replaces a shorter id, and the layer tree then loses the layer
+    sources = [m.getElementsByTagName("datasource")[0].firstChild.data for m in doc.getElementsByTagName("maplayer")]
+    assert all(s.startswith("./demo.gpkg|layername=") for s in sources)  # relative: the folder can move
+    tables = {s.split("layername=")[1].split("|")[0] for s in sources}
+    assert {"flood_sources", "flood_extents", "planning_zones", "streams", "basins", "layer_catalog"} <= tables
+    groups = {g.getAttribute("name"): g for g in doc.getElementsByTagName("layer-tree-group") if g.getAttribute("name")}
+    cases = groups["Where the flooding comes from"]
+    assert cases.getAttribute("mutually-exclusive") == "1"
+    shown = [n.getAttribute("name") for n in cases.getElementsByTagName("layer-tree-layer")
+             if n.getAttribute("checked") == "Qt::Checked"]
+    assert shown == ["Present day (present/existing)"]  # one case at a time, today's first
+    assert doc.getElementsByTagName("authid")[0].firstChild.data == "EPSG:32618"
+    rights = {m.getElementsByTagName("rights")[0].firstChild.data for m in doc.getElementsByTagName("maplayer")}
+    assert rights == {"Terrain: a test DEM. Soils: a test map."}  # every layer carries the run's credit
+    props = doc.getElementsByTagName("properties")[0]
+    label = props.getElementsByTagName("CopyrightLabel")[0].getElementsByTagName("Label")[0].firstChild.data
+    assert label == "Terrain: a test DEM.\nSoils: a test map."
+    assert props.getElementsByTagName("NorthArrow")[0].getElementsByTagName("SvgPath")[0].firstChild.data.startswith("base64:")
+    readme = (out / "README.md").read_text()
+    assert "## Open the map" in readme and "- Terrain: a test DEM.\n- Soils: a test map." in readme
+    con = sqlite3.connect(out / "demo.gpkg")
+    assert "Credit: Terrain: a test DEM." in con.execute(
+        "SELECT description FROM gpkg_contents WHERE table_name = 'flood_sources'").fetchone()[0]
+    assert con.execute("SELECT count(*) FROM layer_styles WHERE update_time NOT LIKE '____-__-__T%Z'").fetchone() == (0,)
+
+
+def test_package_from_a_run_geopackage_alone(run_dir, tmp_path):
+    """A study's frozen copy of its run: the result layers and the references, styled as a map, with the recipes."""
+    recipe = tmp_path / "zones.gpkg.json"
+    recipe.write_text('{"file": "zones.gpkg"}')
+    plan = json.loads((run_dir / "plan.json").read_text())
+    osm = "Map data © OpenStreetMap contributors (ODbL 1.0)."
+    gpkg = str(run_dir / "hydroplan.gpkg")
+    refs = [{"layer": "base_roads", "title": "Streets", "path": gpkg, "source_layer": "streams", "style": "streets",
+             "description": "Stand-in streets", "source": "test", "licence": "ODbL 1.0", "attribution": osm},
+            {"layer": "ref_rivers", "title": "Rivers", "path": gpkg, "source_layer": "streams", "style": "waterways",
+             "label": {"field": "strahler", "where": "\"strahler\" >= 2"},
+             "description": "Stand-in rivers", "source": "test", "licence": "ODbL 1.0", "attribution": osm},
+            {"layer": "ref_elsewhere", "title": "Nothing here", "path": gpkg, "source_layer": "streams",
+             "where": "strahler > 99", "description": "Clips to nothing", "source": "test", "licence": "test"}]
+    cfg = {**_base_cfg(run_dir), "run": str(run_dir / "hydroplan.gpkg"), "summary": str(run_dir / "summary.json"),
+           "bbox": plan["aoi"]["bbox"], "attribution": "A test run.", "references": refs,
+           "recipes": [str(recipe)], "map": {"case_titles": {"present/existing": "Today"}, "notice": "A screening."},
+           "results_licence": "CC BY 4.0", "disclaimer": "Not for decisions."}
+    out = tmp_path / "pkg"
+    build_package(cfg, str(out))
+    assert not (out / "rasters").exists() and not (out / "report.html").exists()
+    assert (out / "recipes" / "zones.gpkg.json").exists()
+    layers = dict(pyogrio.list_layers(out / "demo.gpkg"))
+    assert {"flood_sources", "base_roads", "ref_rivers"} <= set(layers) and "validation_scores" not in layers
+    con = sqlite3.connect(out / "demo.gpkg")
+    licences = dict(con.execute("SELECT layer, licence FROM layer_catalog").fetchall())
+    assert licences["flood_sources"] == "CC BY 4.0" and licences["base_roads"] == "ODbL 1.0"
+    styled = dict(con.execute("SELECT f_table_name, styleQML FROM layer_styles").fetchall())
+    assert 'labelsEnabled="1"' in styled["ref_rivers"] and "RuleRenderer" in styled["base_roads"]
+    text, doc = _project(out / "demo.qgz")
+    order = [g.getAttribute("name") for g in doc.getElementsByTagName("layer-tree-group") if g.getAttribute("name")]
+    assert order.index("Streets and railways") < order.index("Where the flooding comes from") < order.index("Ground")
+    assert "Today" in text and "RenderMetersInMapUnits" in text  # widths in metres on the ground
+    assert "ref_elsewhere" not in text  # a reference with nothing in the area is not a broken layer on the map
+    use = '<constraints type="Usage">Not for decisions.</constraints>'
+    assert text.count(use) == text.count("<maplayer ") - 2  # the run's own layers, not the two references
+    label = doc.getElementsByTagName("CopyrightLabel")[0].getElementsByTagName("Label")[0].firstChild.data
+    assert label.startswith("A screening.\n") and "A test run." in label
+    assert dict(con.execute("SELECT key, value FROM handoff_meta").fetchall())["disclaimer"] == "Not for decisions."
+    readme = (out / "README.md").read_text()
+    assert readme.count(osm) == 1 and "- A test run." in readme  # each credit once
+    assert "## Read first\n\n**Not for decisions.**\n" in readme  # before the caveats
+    assert "report.html" not in readme and "`recipes/`" in readme
+
+
+def test_package_refuses_a_geopackage_run_without_its_summary_or_an_unknown_style(run_dir, tmp_path):
+    with pytest.raises(ValueError, match="summary"):
+        build_package({**_base_cfg(run_dir), "run": str(run_dir / "hydroplan.gpkg")}, str(tmp_path / "a"))
+    ref = {"layer": "base_x", "path": str(run_dir / "streams.geojson"), "style": "neon", "description": "",
+           "source": "", "licence": ""}
+    with pytest.raises(ValueError, match="not one of"):
+        build_package({**_base_cfg(run_dir), "references": [ref]}, str(tmp_path / "b"))

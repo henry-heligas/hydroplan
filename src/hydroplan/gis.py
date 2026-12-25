@@ -251,7 +251,7 @@ def write_gpkg_styles(path: str, styles: dict[str, str]) -> None:
             "f_table_catalog TEXT(256), f_table_schema TEXT(256), f_table_name TEXT(256), "
             "f_geometry_column TEXT(256), styleName TEXT(30), styleQML TEXT, styleSLD TEXT, "
             "useAsDefault BOOLEAN, description TEXT, owner TEXT(30), ui TEXT(30), "
-            "update_time DATETIME DEFAULT CURRENT_TIMESTAMP)"
+            "update_time DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')))"  # ISO 8601, as GeoPackage wants
         )
         con.execute(
             "INSERT OR IGNORE INTO gpkg_contents (table_name, data_type, identifier, last_change) "
@@ -428,3 +428,125 @@ def raster_style(name: str) -> str | None:
             for o, (_, col) in enumerate(STRAHLER_STYLE, 1)]
         return _raster_qml(items, "DISCRETE")
     return None
+
+
+# ---------------------------------------------------------------------------
+# A package's map: the ground under the results, the streets over them, the model's channels
+# ---------------------------------------------------------------------------
+# assumption: display choices for the QGIS project of a package (hydroplan.package). The ground is the owner's "99%
+# invisible basemap", the ground of the City Connectivity paper's Figure 1: water #F2F5F7 and rivers #E7ECF0, barely
+# off white land, so the flooding reads first. Streets and railways are drawn above the flooding, faint, so the
+# reader can find a place in flooded land. Their widths are metres on the ground (QGIS "meters at scale"), the way
+# urban-morpho-engine's style library draws them (railways_default.qml: 4 m wide, dashed 6;4 m), so the network
+# thickens as one zooms in, like a drawing at a larger scale; a line never draws thinner than MIN_LINE_MM.
+GROUND_LAND = "#ffffff"
+GROUND_WATER = "#f2f5f7"
+GROUND_RIVER = "#e7ecf0"
+CONTEXT_GREY = "#a9a9a4"  # assumption: display choice, streets and railways over the flooding
+CONTEXT_OPACITY = 0.7  # assumption: display choice, so a street over a flood shows as a faint line, not a cut
+MIN_LINE_MM = 0.08  # assumption: display choice, the thinnest a line in metres on the ground may draw, in mm
+LABEL_INK = "#4a6a8a"  # assumption: display choice, names of water in a muted blue, italic, as maps letter water
+# assumption: display choice. Streets by OpenStreetMap highway class: (legend label, classes, width in metres on the
+# ground, the largest scale denominator at which they show, None for every scale). Minor streets appear only from
+# 1:25,000, secondary roads from 1:60,000, so a whole city does not turn grey.
+STREET_CLASSES: list[tuple[str, tuple[str, ...], float, int | None]] = [
+    ("Main roads", ("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"), 16.0, None),
+    ("Secondary and tertiary roads", ("secondary", "secondary_link", "tertiary", "tertiary_link"), 9.0, 60000),
+    ("Other streets", (), 5.0, 25000),  # every other class
+]
+# assumption: display choice, railways borrowed from urban-morpho-engine's railways_default.qml (a dashed grey line in
+# metres on the ground), the dash taken from its 6;4 m to 60;40 m so it reads as a railway at a city's scale.
+RAIL_WIDTH_M = 6.0
+RAIL_DASH_M = (60.0, 40.0)
+CHANNEL_MIN_MM = 0.15  # assumption: display choice, the thinnest the model's channels draw, in mm
+
+
+def _scale_mm(min_mm: float) -> str:
+    """QGIS map-unit scale text: no scale limits, a minimum size in mm, no maximum."""
+    return f"3x:0,0,1,{min_mm},0,0"
+
+
+def _line_m(colour: str, width_m: float, min_mm: float = MIN_LINE_MM, dash_m: tuple[float, float] | None = None,
+            cap: str = "flat", name: str = "0", opacity: float = 1.0) -> str:
+    """A line whose width (and dash) are metres on the ground."""
+    o = _opts(line_color=_rgba(colour), line_style="solid", line_width=f"{width_m}",
+              line_width_unit="RenderMetersInMapUnits", width_map_unit_scale=_scale_mm(min_mm),
+              capstyle=cap, joinstyle="round", use_custom_dash="1" if dash_m else "0",
+              customdash=";".join(f"{d:g}" for d in dash_m) if dash_m else "5;2",
+              customdash_unit="RenderMetersInMapUnits", customdash_map_unit_scale="3x:0,0,0,0,0,0")
+    return (f'<symbol type="line" name="{name}" alpha="{opacity}" clip_to_extent="1" force_rhr="0">'
+            f'{_layer("SimpleLine", o)}</symbol>')
+
+
+def _plain_fill(colour: str, name: str = "0") -> str:
+    o = _opts(color=_rgba(colour), style="solid", outline_color=_rgba(colour), outline_style="no",
+              outline_width="0", outline_width_unit="MM")
+    return _symbol("fill", _layer("SimpleFill", o), name)
+
+
+def _rules(rules: list[tuple[str, str, str, int | None]]) -> str:
+    """Rule-based renderer: ``rules`` = [(filter, label, symbol XML, largest scale denominator or None)]."""
+    r = "".join(f'<rule key="r{i}" filter={_attr(f)} label={_attr(lbl)} symbol="{i}"'
+                + (f' scalemaxdenom="{d}"' if d else "") + "/>" for i, (f, lbl, _, d) in enumerate(rules))
+    s = "".join(sym.replace('name="0"', f'name="{i}"', 1) for i, (_, _, sym, _) in enumerate(rules))
+    return _qml(f'<renderer-v2 type="RuleRenderer" forceraster="0" symbollevels="0" enableorderby="0">'
+                f'<rules key="root">{r}</rules><symbols>{s}</symbols></renderer-v2>')
+
+
+def _attr(text: str) -> str:
+    return f'"{escape(text, quote=True)}"'
+
+
+def _sql_list(values: tuple[str, ...] | list[str]) -> str:
+    return ", ".join("'" + v.replace("'", "''") + "'" for v in values)
+
+
+def street_style() -> str:
+    named = [c for _, classes, _, _ in STREET_CLASSES for c in classes]
+    rules = []
+    for label, classes, width, denom in STREET_CLASSES:
+        where = f'"highway" IN ({_sql_list(classes)})' if classes else f'"highway" NOT IN ({_sql_list(named)})'
+        rules.append((where, label, _line_m(CONTEXT_GREY, width, opacity=CONTEXT_OPACITY), denom))
+    return _rules(rules)
+
+
+def water_labels(qml: str, where: str, field: str = "name") -> str:
+    """``qml`` with labels added: the ``field`` of the features ``where`` selects, in italic blue, curved along the
+    line, merged across segments."""
+    labeling = (
+        '<labeling type="rule-based"><rules key="root"><rule key="l0" filter=' + _attr(where) + ' description="Names">'
+        '<settings calloutType="simple">'
+        f'<text-style fieldName={_attr(field)} isExpression="0" fontSize="8" fontSizeUnit="Point" fontItalic="1" '
+        f'textColor="{_rgba(LABEL_INK)}" textOpacity="1" fontWeight="50" multilineHeight="1" capitalization="0">'
+        '<text-buffer bufferDraw="1" bufferSize="0.7" bufferSizeUnits="MM" bufferColor="255,255,255,255" '
+        'bufferOpacity="0.85" bufferNoFill="1" bufferJoinStyle="128"/></text-style>'
+        '<text-format wrapChar="" multilineAlign="0" autoWrapLength="0" plussign="0"/>'
+        '<placement placement="3" placementFlags="10" dist="0.5" distUnits="MM" maxCurvedCharAngleIn="25" '
+        'maxCurvedCharAngleOut="-25" repeatDistance="0" priority="5" overrunDistance="0"/>'
+        '<rendering scaleVisibility="0" mergeLines="1" obstacle="1" labelPerPart="0" displayAll="0" '
+        'upsidedownLabels="0" limitNumLabels="0" minFeatureSize="0" drawLabels="1"/>'
+        "</settings></rule></rules></labeling>")
+    head, tail = qml.rsplit("</qgis>", 1)
+    head = head.replace('styleCategories="Symbology"', 'styleCategories="Symbology|Labeling" labelsEnabled="1"', 1)
+    return f"{head}{labeling}</qgis>{tail}"
+
+
+def channel_style(cell_m: float) -> str:
+    """The model's channels one grid cell wide, in the rivers' flood colour. The run leaves its channel cells out of
+    the flood sources (the stage is set through each cell's drainage cell, and a channel cell has none), so without
+    them a flooded river would show a dry line down its middle."""
+    return _single(_line_m(FLOOD_SOURCES["river"][0], cell_m, min_mm=CHANNEL_MIN_MM, cap="round"))
+
+
+# The ground and context styles a package reference may name ("style" in its config): (QML, place), where "ground"
+# lies under the results and "over" above them.
+def basemap_styles() -> dict[str, tuple[str, str]]:
+    return {
+        "land": (_single(_plain_fill(GROUND_LAND)), "ground"),
+        "sea": (_single(_plain_fill(GROUND_WATER)), "ground"),
+        "water": (_single(_plain_fill(GROUND_WATER)), "ground"),
+        "coastline": (_single(_line(GROUND_RIVER, 0.2)), "ground"),
+        "waterways": (_single(_line(GROUND_RIVER, 0.3)), "ground"),
+        "streets": (street_style(), "over"),
+        "railways": (_single(_line_m(CONTEXT_GREY, RAIL_WIDTH_M, dash_m=RAIL_DASH_M, opacity=CONTEXT_OPACITY)), "over"),
+    }

@@ -116,7 +116,7 @@ HAZARD_CLASS_CAVEAT = "a floor: speed of water is not modelled"
 # definition: why river flooding is not classed by depth, this program's output format
 HAZARD_CLASS_NOT_CLASSED = ("river flooding: its depth is a flood stage fitted to flood extent, not to depth, less the "
                             "height above the nearest channel, and it has not matched reference depths "
-                            "(docs/mumbai.md, docs/cagayan-de-oro.md)")
+                            "(docs/mumbai.md)")
 # assumption: land at a slope of 25% or more is steep (Limit disturbance zone)
 DEFAULT_STEEP_SLOPE_PCT = 25.0
 # assumption: the wettest 15% of land by TWI (85th percentile and up) is the green-infrastructure opportunity

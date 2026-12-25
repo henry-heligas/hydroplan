@@ -1,6 +1,6 @@
 # Glossary
 
-Key terms used in the hydroplan studies, written for readers without a hydrology background. The study pages show these definitions when you tap an underlined term. `tools/site_pages.py` reads this file: each `###` heading is a term, and the paragraph under it is its definition.
+Key terms used in the hydroplan studies, written for readers without a hydrology background.
 
 ## Flood hazard
 
@@ -26,7 +26,7 @@ Flooding where rain falls, before it reaches a channel: water ponding in streets
 The area that floods, shown as a map outline. Most of the checks in these studies compare extents.
 
 ### Flood depth
-How deep the water is at each place. Depths are harder to get right than extents and are only validated at one site (San Diego).
+How deep the water is at each place. Depths are harder to get right than extents and are only validated at one study site, which isn't published here.
 
 ### Climate-emergent flood zone
 Land that is dry in today's 100-year flood but floods in a future climate case. Planning to today's flood line leaves it exposed.
@@ -78,16 +78,13 @@ A short, very intense downpour, often 50–150 mm or more in an hour or two, tha
 A hollow in the terrain where water collects in a cloudburst because it has no surface outlet until it fills: an underpass, a sunken street, a courtyard, a low block. The cloudburst screening fills bluespots with runoff and spills the overflow downhill to the next.
 
 ### Drainage allowance
-The rain the drains are assumed to carry away during a cloudburst, subtracted before the rest ponds. Here it's the storm the sewers were designed for, such as Chicago's 5-year, 1-hour storm.
+The rain the drains are assumed to carry away during a cloudburst, subtracted before the rest ponds. Here it's the storm the drains were designed for, such as the 25 mm an hour of Mumbai's original drains.
 
 ### Runoff
 The part of the rain that flows over the ground instead of soaking in. Paved city land produces much more runoff than forest.
 
 ### PAGASA
 The Philippine Atmospheric, Geophysical and Astronomical Services Administration, the national weather agency. Its rainfall-intensity-duration-frequency curves give the design rainfall for each weather station.
-
-### Habagat
-The south-west monsoon in the Philippines, from about June to September. Combined with a passing typhoon it can bring days of heavy rain, as in Metro Manila in August 2012.
 
 ### Curve number
 A number from 30 to 100 (the SCS Curve Number method) that sets how much rain becomes runoff, from soil type and land cover. Higher means more runoff.
@@ -224,9 +221,6 @@ An independent flood map used for checking, such as FEMA's flood zones, Project 
 
 ### JRC GloFAS
 The European Commission's global river flood hazard maps at about 90 m, from the Global Flood Awareness System. Available everywhere, but coarse.
-
-### Project NOAH
-The Philippines' national hazard-mapping programme, now run by the University of the Philippines. Its flood maps show 5-, 25- and 100-year flooding in three depth classes for every province, and are the main reference for the four Philippine studies.
 
 ### FEMA flood zones
 The US Federal Emergency Management Agency's official flood maps (FIRMs). The 1% zones (A, AE, VE) mark the 100-year flood; BFE is the base flood elevation.

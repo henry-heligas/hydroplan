@@ -1,0 +1,106 @@
+{
+  "site": "mumbai",
+  "title": "Where Mumbai floods: a hydroplan demo",
+  "heading": "Where Mumbai floods: a hydroplan demo",
+  "run": "docs/mumbai/data/hydroplan.gpkg",
+  "summary": "docs/mumbai/records/mumbai_copernicus_080/summary.json",
+  "bbox": [72.77, 18.89, 73.0, 19.28],
+  "epsg": 32643,
+  "doc": "docs/mumbai.md",
+  "intro": "Where a 100-year flood comes from in Greater Mumbai, today and in three future climate cases: from the sea, from rivers and creeks, from both at once or from rain ponding alone. It is a flood screening made with hydroplan 0.8.0 from free global data, on the Copernicus 30 m surface model. These are the layers the study's maps on henryheligas.us were drawn from, and nothing else.",
+  "attribution": [
+    "Flood layers: hydroplan 0.8.0, on terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "Land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0).",
+    "Soils: ISRIC SoilGrids 2.0 (CC BY 4.0).",
+    "Map data © OpenStreetMap contributors (ODbL 1.0)."
+  ],
+  "settings": [
+    "Terrain: the Copernicus DEM GLO-30, a 30 m surface model that keeps buildings and trees. The run worked on a local equal-area grid. This package is in UTM zone 43N (EPSG:32643).",
+    "Rain: 600 mm in 24 hours for the 100-year storm. Jagtap (2014, Current Science 106:698) fits 100-year daily maxima of 528 mm at Colaba and 532 mm at Santacruz from IMD records, and the wettest running 24 hours is taken as 1.13 times the wettest calendar day.",
+    "Rivers: a flood stage of 5 m at 10 km², the smallest stage within 0.01 CSI of the best against JRC's 100-year river flood map, with a stage-area exponent of 0.26. OpenStreetMap's drains and streams were burned into the routing surface.",
+    "Sea: a 100-year level of 2.6 m above mean sea level, the highest level recorded at Apollo Bandar (NIO report SP-30/2017 for MCGM).",
+    "Cases: today; 2050 central (SSP2-4.5, 682 mm of rain, 0.20 m of sea-level rise); 2100 upper (857 mm, 1.01 m); a high-end storyline (SSP5-8.5 at 4.4 °C, 1,060 mm, 1.60 m). Warming and sea levels come from the IPCC's Sixth Assessment Report, and rain for each degree of warming from Australian Rainfall and Runoff (2024)."
+  ],
+  "validation_summary": [
+    "Against JRC's 100-year river flood map (CEMS-GloFAS, about 90 m), within 0.5 km of its flooding: CSI 0.63 today (hit rate 0.82, false alarms 0.27). The score levels off above a 4 m stage, so the stage is loosely constrained.",
+    "Against WRI Aqueduct's 100-year coastal map (about 1 km): CSI 0.22. Aqueduct is a global model without defences.",
+    "Rivers that were not burned in have a model channel within 60 m along 81% of the Mithi, 86% of the Dahisar and 93% of the Oshiwara.",
+    "No observed flood extent exists for Mumbai to settle the result."
+  ],
+  "disclaimer": "A screening for teaching and early planning, made with free global data and an open tool. It hasn't been reviewed by a professional hydrologist or engineer. It doesn't replace an engineering flood study or an official flood map, and it shouldn't be used to decide about a single property, insurance or what to do in a flood. In a flood, follow the warnings of the India Meteorological Department and the Brihanmumbai Municipal Corporation.",
+  "caveats": [
+    "No observed flood extent was available to check the screening.",
+    "The terrain decides how far the sea reaches. On this surface model, which keeps buildings, the sea floods 35% less land today than on a bare-earth model (FABDEM), while flooded land in all differs by 6%. Quote the sea's reach as a range between the two (see the study write-up).",
+    "The sea level is the largest uncertainty. Plausible 100-year levels run from 1.9 m (mean high water springs) to about 3.4 m or more.",
+    "Street-scale waterlogging at subways and junctions depends on drains, pumps and outfalls locked by the tide. This method does not represent them.",
+    "The run leaves its own channel cells out of the flood layers. The map draws the model's channels over them in the rivers' colour."
+  ],
+  "depth_caveat": "River depths are not validated, so the split between Conserve (deep) and Adapt (shallow) should not be read literally.",
+  "map": {
+    "notice": "A screening, not a flood map for decisions.",
+    "sources_group": "Where a 100-year flood comes from",
+    "case_titles": {
+      "present/existing": "Today",
+      "2050-central/existing": "2050, central case (0.20 m of sea-level rise)",
+      "2100-upper/existing": "2100, upper case (1.01 m of sea-level rise)",
+      "high-end/existing": "High-end storyline (1.60 m of sea-level rise)"
+    }
+  },
+  "references": [
+    {"layer": "base_streets", "title": "Streets", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "streets",
+     "style": "streets",
+     "description": "Streets as mapped, by highway class; lanes and footpaths are not included. Built with the City Connectivity atlas's network code (drive network, simplified).",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "base_railways", "title": "Railways", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "railways",
+     "style": "railways",
+     "description": "Rail, metro, light rail and tram lines as mapped.",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "ref_waterways", "title": "Rivers and creeks", "path": "docs/mumbai/data/waterways.geojson",
+     "style": "waterways",
+     "label": {"field": "name", "where": "\"name\" IN ('Mithi River', 'Dahisar River', 'Oshiwara River', 'Chena River', 'Malad Creek', 'Manori Creek', 'Thane Creek')"},
+     "description": "Rivers, nallahs (drains), streams, canals and creeks as mapped. The run burned the drains and streams into its routing and checked its channels against the rivers.",
+     "source": "OpenStreetMap, retrieved 28 October 2026",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "base_coastline", "title": "Coastline", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "coastline",
+     "style": "coastline",
+     "description": "The coastline as mapped.",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "base_water_bodies", "title": "Lakes and ponds", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "water_bodies",
+     "style": "water",
+     "description": "Lakes, ponds and other mapped water.",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "base_sea", "title": "Sea", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "sea",
+     "style": "sea",
+     "description": "The sea, made from the mapped coastline.",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."},
+    {"layer": "base_land", "title": "Land", "path": "docs/mumbai/data/mumbai_hydrology_basemap.gpkg", "source_layer": "land",
+     "style": "land",
+     "description": "The land, made from the mapped coastline.",
+     "source": "OpenStreetMap, as of 11 December 2026 (Geofabrik western-zone extract), built by urban-morpho-engine",
+     "licence": "ODbL 1.0",
+     "attribution": "Map data © OpenStreetMap contributors (ODbL 1.0)."}
+  ],
+  "recipes": [
+    "docs/mumbai/recipes/hydroplan.gpkg.json",
+    "docs/mumbai/recipes/waterways.geojson.json",
+    "docs/mumbai/recipes/mumbai_hydrology_basemap.gpkg.json"
+  ],
+  "not_included": [
+    "The same study on the FABDEM bare-earth terrain. FABDEM's licence (CC BY-NC-SA 4.0) lets the study quote its figures, which the write-up does, but not pass on its maps.",
+    "The run's rasters, its report and its comparison maps against JRC, Aqueduct and a list of flooding spots. This package holds the layers the study's maps were drawn from."
+  ],
+  "study_licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Each input keeps its own notice, under Credits below; the OpenStreetMap layers are under the Open Database Licence (ODbL 1.0)",
+  "results_licence": "CC BY 4.0",
+  "use_note": ""
+}

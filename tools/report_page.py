@@ -1,7 +1,7 @@
 """Turn a run's report.html into a shareable page with a validation note at the top.
 
-    uv run python tools/report_page.py out/sdtj --title "San Diego–Tijuana Flood Screen" \\
-        --heading "San Diego–Tijuana flood screening" --note docs/notes/sdtj_note.html --out page.html
+    uv run python tools/report_page.py out/mumbai --title "Mumbai Flood Screen" \\
+        --heading "Mumbai flood screening" --note docs/notes/mumbai_note.html --out page.html
 
 The output is a page body (title, style and content, no html/head/body tags) suited to publishing as
 a web page: the report's own theme-aware styles are kept, the side gutter clears phone safe areas, and

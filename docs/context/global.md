@@ -1,12 +1,12 @@
 # Floods and climate: the global picture
 
-The seven studies sit within a worldwide problem. This page summarises what is known about flood risk and climate change globally, and what governments have agreed to do about it. Compiled in October 2026; figures are from the sources linked.
+The Mumbai study sits within a worldwide problem. This page summarises what is known about flood risk and climate change globally, and what governments have agreed to do about it. Compiled in October 2026; figures are from the sources linked.
 
 ## Who is exposed
 
 - **1.81 billion people, 23% of the world's population, live where a 1-in-100-year flood would reach them**, and 89% of them are in low- and middle-income countries. About 170 million face both high flood risk and extreme poverty, 44% of them in Sub-Saharan Africa (Rentschler, Salhab and Jafino, 2022, *Nature Communications* 13:3527). [Nature Communications](https://www.nature.com/articles/s41467-022-30727-4)
 - **About 680 million people live in the low-lying coastal zone**, nearly 10% of the world's population in 2010, and that is projected to exceed 1 billion by 2050 (IPCC Special Report on the Ocean and Cryosphere, 2019). [IPCC SROCC](https://www.ipcc.ch/srocc/chapter/summary-for-policymakers/)
-- **Cities concentrate the risk.** Six of the seven study sites are coastal cities, and Chicago sits on one of the Great Lakes, where river, rain and sea flooding can combine.
+- **Cities concentrate the risk.** Mumbai is a coastal city, where river, rain and sea flooding can combine.
 
 ## What is changing
 

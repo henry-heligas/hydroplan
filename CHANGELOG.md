@@ -9,7 +9,31 @@ The package version and the output format version are separate. See [docs/output
   holds none: libpq reads it from `PGPASSWORD` or `~/.pgpass`. `docker compose` takes it from `HYDROPLAN_DB_PASSWORD`
   in a git-ignored `.env` (see `.env.example`) and refuses to start without one. Messages print the URL with any
   password hidden (`db.shown_url`). CI's throwaway database takes no password.
-- Two studies whose local data can't be published are left out of this copy.
+- **One study, Mumbai, is published here,** with its demo map (README, "The Mumbai demo"). The other studies are
+  left out. Two have local data that can't be published. The write-ups, package configs, run scripts and study pages
+  of six more stay in the toolset's own repository. So are the tools that only served them: the interactive study
+  pages and their local-knowledge form (`tools/site_pages/`, `tools/local_knowledge.py`), and the Project NOAH and
+  Chicago 311 fetchers. The entries below still name them as they were.
+
+### Added (packages)
+- **A package opens as a map.** `hydroplan package` writes `<site>.qgz`, a QGIS project of the package, and stores the
+  same project in `<site>.gpkg`. Its layers are grouped (streets over the flooding; the model's drainage; where the
+  flooding comes from, one case at a time; flood extents; planning zones; the ground), on the City Connectivity
+  paper's quiet ground, with street and railway widths in metres on the ground as urban-morpho-engine's style library
+  draws them. It carries the print portfolio's north mark and a scale bar as QGIS decorations. See docs/handoff.md,
+  "The map".
+- **Credits in the data.** A config gives the credit lines of the run (`"attribution"`) and of each reference. They go
+  into every layer's metadata, the map, `layer_catalog`, each table's GeoPackage description and the README's
+  "Credits". A `"disclaimer"` goes the same way: at the top of the README's "Read first", in the map's description,
+  in each of the run's own layers as QGIS's usage constraint and in `handoff_meta`; `"map": {"notice"}` draws a
+  short line above the credit on the map.
+- **A package from a run's GeoPackage alone**, a study's frozen copy, with the run's `"summary"` and a `"bbox"`; and
+  `"recipes"`, copied into the package; and `"results_licence"`, the run's own layers' licence in the catalogue and in
+  each layer's properties. `handoff/configs/mumbai-demo.json` builds the Mumbai demo this way.
+- **`flood_sources` is packaged** with the other result layers.
+
+### Fixed (packages)
+- `layer_styles.update_time` is written in ISO 8601, as GeoPackage wants; GDAL warned on every read.
 
 ### Added (output format 1.8)
 - **How deep the sea stands, by hazard class.** `summary["hazard_classes"]` sorts the sea's flooding of every result

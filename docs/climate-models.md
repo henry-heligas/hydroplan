@@ -117,7 +117,7 @@ Global models are far too coarse for a city's flood map. Three approaches bridge
 - Rainfall uplift mostly changes **runoff volumes and stormwater storage**. On flat or confined ground, flood extents change little because the rivers already fill their floodplains.
 - Sea-level rise changes **coastal flood extents** substantially at every coastal site, and it's the most certain projection.
 - The model ensemble shows that the **year** a warming level arrives varies by decades between models. Planning to a warming level, not a date, is more robust.
-- None of this covers changes in tropical cyclone frequency or intensity, which matter at Cagayan de Oro and Mumbai.
+- None of this covers changes in tropical cyclone frequency or intensity, which matter in Mumbai.
 
 ## Sources
 

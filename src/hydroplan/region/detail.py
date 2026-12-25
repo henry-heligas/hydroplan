@@ -27,7 +27,7 @@ MIN_BASIN_CELLS = 500  # assumption: the smallest basin is this many cells, ...
 MIN_BASIN_MIN_KM2 = 0.05  # assumption: ... but never below this area (km²)
 PARAM_DECIMALS = 3  # limit: decimal places kept for those areas
 # assumption: cap on river stage (m): the stage-area relation is not calibrated for large rivers
-# (raising it moved scores little on Cagayan de Oro, docs/cagayan-de-oro.md)
+# (raising it moved scores little at a study site not published here)
 STAGE_MAX_M = 8.0
 
 # Cost model fitted to runs of Jamaica, Kingston, Florida and the Philippines on one core:

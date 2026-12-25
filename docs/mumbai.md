@@ -1,6 +1,6 @@
 # Mumbai, India
 
-Fifth study site. Greater Mumbai (the area of the Brihanmumbai Municipal Corporation, BMC) is a set of former islands joined by reclamation, low and very flat, with the forested hills of Sanjay Gandhi National Park to the north. Four short rivers (Mithi, Dahisar, Oshiwara, Poisar) and hundreds of nallahs (open drains) carry monsoon rain to tidal creeks. The tide range is about 3.6 m at springs, so high tide often blocks outfalls during heavy rain. On 26 July 2005, Santacruz recorded 944 mm in a day. Runs date from 28 October 2026; the results below are from the rerun on hydroplan 0.7 in December 2026, which hydroplan 0.8 reproduced exactly.
+Greater Mumbai (the area of the Brihanmumbai Municipal Corporation, BMC) is a set of former islands joined by reclamation, low and very flat, with the forested hills of Sanjay Gandhi National Park to the north. Four short rivers (Mithi, Dahisar, Oshiwara, Poisar) and hundreds of nallahs (open drains) carry monsoon rain to tidal creeks. The tide range is about 3.6 m at springs, so high tide often blocks outfalls during heavy rain. On 26 July 2005, Santacruz recorded 944 mm in a day. Runs date from 28 October 2026; the results below are from the rerun on hydroplan 0.7 in December 2026, which hydroplan 0.8 reproduced exactly.
 
 **Update (depth check, 12 December 2026).** The depths of the two 0.8 runs were checked before counting people by how deep the water is ("Depth check" below). River depths don't hold: they don't match JRC's where both flood, and they follow a flood stage that the calibration can't pin down. Sea depths hold as far as their two inputs do: each is the 2.6 m level less the ground. So only the sea's flooding is sorted into hazard classes, by depth alone (hydroplan output format 1.8, `summary["hazard_classes"]`). Every class is a floor: speed of water is not modelled.
 
@@ -46,9 +46,9 @@ Fifth study site. Greater Mumbai (the area of the Brihanmumbai Municipal Corpora
 | Flood stage | **4 m** at 10 km², stage–area exponent 0.26 | Calibrated to JRC 100-year (below), with the exponent then in use (0.30). 0.26 is the published central value ([method sensitivity](method-sensitivity.md)) |
 | Coastal 100-year level | **2.6 m** above MSL | Highest recorded level at Apollo Bandar, 5.1 m above chart datum, with MSL at 2.5 m (NIO report SP-30/2017 for MCGM, Table 3.1, from NHO charts). MHWS is 1.9 m above MSL. No published 100-year still-water level was found |
 | Upstream inflow | 26 km² at most (the box takes in the hills where the rivers rise) | |
-| Channel burning | OpenStreetMap drains and streams (959 lines); rivers not burned | As at Cagayan de Oro |
+| Channel burning | OpenStreetMap drains and streams (959 lines); rivers not burned | |
 | Climate cases | Present day; 2050 central (SSP2-4.5, 0.2 m sea-level rise); 2100 upper (SSP2-4.5 warming, upper rain rate, 1.01 m); high-end (SSP5-8.5, 4.4 °C; 1.60 m sea-level rise) | Rain rates per °C from ARR 2024 |
-| Climate models | 33 screened CMIP6 models, 4 scenarios, 2050 | As at the other sites |
+| Climate models | 33 screened CMIP6 models, 4 scenarios, 2050 | |
 
 Output: `out/mumbai_fabdem_080/` and `out/mumbai_copernicus_080/` from hydroplan 0.8 (not loaded into the database). Before them: `out/mumbai/`, from hydroplan 0.7, with cloudburst screening. Database run 131 holds it; loading it replaced the run before 0.7, whose outputs are kept in `out/v0.6/mumbai/`. FABDEM's heights are relative to EGM2008, which is taken as mean sea level; the local offset at Mumbai was not checked.
 
@@ -116,7 +116,7 @@ Today's river depths against JRC's 100-year depth map (`data/reference/mumbai/jr
 
 - **River depths don't hold.** Both maps call almost all shared flooding deep. But they don't agree where: rank correlation is 0.10–0.16, and only 24–28% of cells fall in the same hazard class. The two terrains don't agree with each other either (40% in the same class).
 - **The depth follows a stage the calibration can't fix.** Depth is the stage less the height above the nearest channel. That height is about 0.5 m or less for half the flooded land, so 88–92% of the river flooding is 0.5 m deep or more at either stage. From 4 m to 5 m on Copernicus, agreement with JRC's extent moves only from 0.59 to 0.61. Land 2 m deep or more goes from 28% to 53% of the shared flooding. (The 4 m run is October's, with exponent 0.30; on FABDEM that change alone moves the share from 32% to 37%.) A 30 m terrain doesn't see the nallahs' channels, so the stage stands above about street level.
-- **JRC is no check on these depths.** It maps only rivers draining 500 km² or more; the largest catchment in these runs is 76–78 km². Over its 17,000 ha in the city its water surface stands a median 6.7–7.9 m above sea level, and it is deeper still than the run. At four Philippine sites the river depths also ran too deep in NOAH's shallow areas ([Cagayan de Oro](cagayan-de-oro.md)).
+- **JRC is no check on these depths.** It maps only rivers draining 500 km² or more; the largest catchment in these runs is 76–78 km². Over its 17,000 ha in the city its water surface stands a median 6.7–7.9 m above sea level, and it is deeper still than the run.
 - **Sea depths are the level less the ground.** Where only the sea floods, depth equals 2.6 m less the filled terrain to 1 cm in 99.5% of cells on FABDEM and 96% on Copernicus. The rest are pits, where the unfilled ground is lower. Median depth there is 1.1 m on both terrains. Where both terrains flood from the sea, their depths differ by a median 0.13 m today (0.19 m in 2100). 61–64% of those cells fall in the same class. Aqueduct's 1 km map is 1.5–1.8 m deeper on median where both flood, close to the 1.4 m its preferred 4 m level adds.
 - **So sea depths depend on two inputs.** The level moves every depth one for one. Spring high water, 1.9 m, would take 0.7 m off. 3.4 m, spring high water plus the surge NIO modelled for the 2001 cyclone, would add 0.8 m. The terrain decides how far the sea reaches, and so how many people. FABDEM's heights are taken as mean sea level unchecked, and no sea walls or tide duration are modelled.
 
@@ -153,23 +153,10 @@ A later run added the [cloudburst (bluespot) screening](cloudburst.md). The stor
 - **Against the flooding spots:** no skill (7% within 30 m, against 7% by chance), as the spots' 1 km location errors would predict.
 - **Output:** part of the 0.7 run in `out/mumbai/`; database run 131.
 
-## Across three sites
+## Lessons
 
-| | Cagayan de Oro | San Diego–Tijuana | Mumbai |
-|---|---|---|---|
-| Setting | Wet tropical, large upland catchment | Semi-arid mesas and canyons | Flat reclaimed megacity, monsoon, large tides |
-| Terrain used | Copernicus 30 m | Copernicus 50 m | FABDEM 30 m |
-| Calibrated stage | 7 m | 1 m | 4 m (loosely constrained) |
-| Coastal level | Placeholder | 2.5 m (CoSMoS) | 2.6 m (record at Apollo Bandar) |
-| Best reference, CSI | NOAH 100-year 0.49 | FEMA 0.43 | JRC 0.61 (global, coarse) |
-| Observed floods | — | 75% hit (8% chance) | no skill (spot coordinates ~1 km off) |
-| Depths | too deep | realistic | disagree with JRC |
-
-Scores are from the hydroplan 0.7 runs. The depth checks are from the earlier runs and weren't recomputed.
-
-New lessons from Mumbai:
 1. **A flat calibration curve means the reference can't constrain the stage.** Report the plateau and choose by a stated rule, here the smallest stage within 0.01 of the best.
-2. **A high CSI against a coarse global map isn't local validation.** JRC's 0.61 here is the highest of the three sites but rests on a 90 m model, not observations.
+2. **A high CSI against a coarse global map isn't local validation.** JRC's 0.61 here rests on a 90 m model, not observations.
 3. **Check point data before scoring it.** Geocoding a sample of names showed the spot list was too coarse for 30 m cells, which explains the absent skill better than the model does.
 4. **Urban waterlogging at subways and junctions** needs drain capacity, pumping and tide-locked outfalls, which this screening method doesn't represent.
 
@@ -195,7 +182,7 @@ BURN=(--burn data/local/mumbai/osm/waterways.geojson --burn-where "waterway IN (
 uv run hydroplan region calibrate --plan-file out/mumbai_standard_plan.json --accept-placeholders \
     --set storm_mm=600 --set coastal_level_m=2.6 --set baseline_gwl_c=0.4 "${FAB[@]}" "${BURN[@]}" \
     --reference jrc100=data/reference/mumbai/jrc_rp100_depth.tif --component riverine --stages 1,2,3,4,5,6,8 --out out/mum_cal_fab_burn
-# final run on hydroplan 0.7, with population and cloudburst screening (as in tools/runs/rerun_0_7.sh)
+# final run on hydroplan 0.7, with population and cloudburst screening
 P=data/reference/mumbai/population
 uv run hydroplan region run --plan-file out/mumbai_standard_plan.json --out out/mumbai --accept-placeholders \
     --set storm_mm=600 --set coastal_level_m=2.6 --set rain_record=imd-mumbai --flood-stage-m 4 "${FAB[@]}" "${BURN[@]}" \
