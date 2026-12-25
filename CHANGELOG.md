@@ -2,7 +2,7 @@
 
 The package version and the output format version are separate. See [docs/output-format.md](docs/output-format.md#versioning) for the format's rules.
 
-## Unreleased: output format 1.8
+## 0.9.0 (2026-12-25): output format 1.8
 
 ### Changed (the public copy)
 - **No password is built in.** The results database's default URL, `postgresql://hydroplan@127.0.0.1:5433/hydroplan`,
@@ -32,6 +32,12 @@ The package version and the output format version are separate. See [docs/output
   `"recipes"`, copied into the package; and `"results_licence"`, the run's own layers' licence in the catalogue and in
   each layer's properties. `handoff/configs/mumbai-demo.json` builds the Mumbai demo this way.
 - **`flood_sources` is packaged** with the other result layers.
+
+### Changed (packages)
+- **A package config states `"attribution"`, `"disclaimer"` and `"use_note"`.** The code no longer supplies them
+  when they are missing (the minimum bar: no inline default for a configured value), so a config without one
+  stops with the key's name. `[]`, `""` and `true` give what a missing key gave before; every config in
+  `handoff/configs/` now says so.
 
 ### Fixed (packages)
 - `layer_styles.update_time` is written in ISO 8601, as GeoPackage wants; GDAL warned on every read.

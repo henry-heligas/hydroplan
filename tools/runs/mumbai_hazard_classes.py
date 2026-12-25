@@ -23,6 +23,8 @@ import rasterio
 from hydroplan import __version__
 from hydroplan.pipeline import FLOOD_MIN_DEPTH_M, M2_PER_HA, _mid, hazard_class_summary
 
+ROUNDING_HA = 0.05  # limit: six classes, each rounded to 0.01 ha, may add up to a little more or less than the run's own figure
+
 
 def _read(path: str) -> tuple[np.ndarray, float, str]:
     """A run raster with nodata as 0, its cell area in m² and the file's sha256."""
@@ -49,7 +51,7 @@ def one(run: str, out_dir: str) -> str:
     hc = hazard_class_summary(coastal, pop, area)
     for c in s["cases"]:  # the classes split the run's own coastal figures
         rows = hc["results"][f"{c['case']}/{c['landuse']}"]
-        assert abs(sum(r["land_ha"] for r in rows) - c["coastal_flooded_ha"]) <= 0.05, c["case"]  # rounding only
+        assert abs(sum(r["land_ha"] for r in rows) - c["coastal_flooded_ha"]) <= ROUNDING_HA, c["case"]
         if pop:
             wet = coastal[f"{c['case']}/{c['landuse']}"] > FLOOD_MIN_DEPTH_M
             assert _mid({k: int(round(float(p[wet].sum()))) for k, p in pop.items()}) == c["people_coastal"], c["case"]

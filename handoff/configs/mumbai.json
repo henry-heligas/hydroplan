@@ -26,6 +26,9 @@
     "The terrain-derived layers (results, hand_m, stream order) are derived from FABDEM, which is CC BY-NC-SA 4.0: keep uses non-commercial, and check whether its share-alike terms apply before redistributing them."
   ],
   "study_licence": "set by the study owner; ask before republishing",
+  "attribution": [],
+  "disclaimer": "",
+  "use_note": true,
   "depth_caveat": "Depths not validated; treat as relative.",
   "validation_notes": {
     "jrc-rp100": "JRC GloFAS 100-year river flood depth, riverine component, within 0.5 km",

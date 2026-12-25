@@ -62,12 +62,12 @@ Rasters in the GeoPackage (`r_*`, `val_*_agreement`) are not in the project; add
                   "url": "where to view or request it"}],
   "scores_only": ["<compare folder>"],       // keep the scores, leave out maps, points and lines
   "not_included": ["data deliberately left out, and why"],
-  "study_licence": "optional: licence for the study's own results",
+  "study_licence": "licence for the study's own results",
   "results_licence": "optional: the short licence of the run's own layers, for the catalogue and each layer's properties",
-  "disclaimer": "optional: what the results must not be used for, at the top of the README's \"Read first\", in the map's description, in each result layer's usage constraint and in handoff_meta",
-  "use_note": "",                            // replaces the README's research-use sentence ("" for none)
+  "disclaimer": "what the results must not be used for (\"\" for none), at the top of the README's \"Read first\", in the map's description, in each result layer's usage constraint and in handoff_meta",
+  "use_note": true,                          // the README's research-use sentence; a sentence of your own replaces it, "" for none
   "heading": "optional: the README's heading, else '<title>: flood screening handoff'",
-  "attribution": ["credit line", "..."],     // the credit the run's own layers need, one line or several
+  "attribution": ["credit line", "..."],     // the credit the run's own layers need, one line or several ([] for none)
   "map": {"title": "...", "sources_group": "...", "case_titles": {"present/existing": "Today"},
           "credit": "optional: the map's credit text, else every credit line",
           "notice": "optional: a short line drawn above the credit, e.g. what the map must not be used for"},

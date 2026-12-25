@@ -41,7 +41,7 @@ def test_package_contents(run_dir, tmp_path):
     cfg = {"site": "demo", "title": "Demo valley", "run": str(run_dir), "epsg": 32618,
            "settings": ["Stage 1.5 m"], "validation_summary": ["Self-comparison CSI 1.0"],
            "caveats": ["Synthetic terrain"], "depth_caveat": "Depths illustrative", "intro": "A test package.",
-           "doc": "docs/", "study_licence": "test only",
+           "doc": "docs/", "study_licence": "test only", "attribution": [], "disclaimer": "", "use_note": True,
            "references": [{"layer": "ref_own_zones", "path": str(run_dir / "hydroplan.gpkg"), "source_layer": "planning_zones",
                            "description": "Zones, as a stand-in reference", "source": "test", "licence": "test"}]}
     out = tmp_path / "pkg"
@@ -68,7 +68,16 @@ def test_package_contents(run_dir, tmp_path):
 def _base_cfg(run_dir):
     return {"site": "demo", "title": "Demo valley", "run": str(run_dir), "epsg": 32618, "settings": [],
             "validation_summary": [], "caveats": [], "depth_caveat": "", "intro": "", "doc": "docs/",
-            "study_licence": "test only"}
+            "study_licence": "test only", "attribution": [], "disclaimer": "", "use_note": True}
+
+
+@pytest.mark.parametrize("key", ["attribution", "disclaimer", "use_note"])
+def test_package_needs_every_key_its_config_states(run_dir, tmp_path, key):
+    """The owner's minimum bar: no inline default stands in for a configured value, so a config that leaves one
+    out stops the package with the key's name."""
+    cfg = {k: v for k, v in _base_cfg(run_dir).items() if k != key}
+    with pytest.raises(KeyError, match=key):
+        build_package(cfg, str(tmp_path / "pkg"))
 
 
 @pytest.mark.filterwarnings("ignore::rasterio.errors.NotGeoreferencedWarning")

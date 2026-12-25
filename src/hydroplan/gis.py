@@ -445,6 +445,8 @@ GROUND_WATER = "#f2f5f7"
 GROUND_RIVER = "#e7ecf0"
 CONTEXT_GREY = "#a9a9a4"  # assumption: display choice, streets and railways over the flooding
 CONTEXT_OPACITY = 0.7  # assumption: display choice, so a street over a flood shows as a faint line, not a cut
+COASTLINE_MM = 0.2  # assumption: display choice, the coastline's width on the ground, in mm
+WATERWAY_MM = 0.3  # assumption: display choice, the rivers' and streams' width on the ground, in mm
 MIN_LINE_MM = 0.08  # assumption: display choice, the thinnest a line in metres on the ground may draw, in mm
 LABEL_INK = "#4a6a8a"  # assumption: display choice, names of water in a muted blue, italic, as maps letter water
 # assumption: display choice. Streets by OpenStreetMap highway class: (legend label, classes, width in metres on the
@@ -458,7 +460,7 @@ STREET_CLASSES: list[tuple[str, tuple[str, ...], float, int | None]] = [
 # assumption: display choice, railways borrowed from urban-morpho-engine's railways_default.qml (a dashed grey line in
 # metres on the ground), the dash taken from its 6;4 m to 60;40 m so it reads as a railway at a city's scale.
 RAIL_WIDTH_M = 6.0
-RAIL_DASH_M = (60.0, 40.0)
+RAIL_DASH_M = (60.0, 40.0)  # assumption: display choice (above), dash and gap in metres on the ground
 CHANNEL_MIN_MM = 0.15  # assumption: display choice, the thinnest the model's channels draw, in mm
 # assumption: display choices for the model's channels by Strahler order, taken from the owner's own drawings of
 # channels by Strahler order (9 December 2026: "more hierarchical/weighted for strahler order"). The tone deepens with
@@ -469,7 +471,9 @@ CHANNEL_MIN_MM = 0.15  # assumption: display choice, the thinnest the model's ch
 # points is the least a channel draws, so the orders still read when one zooms out. Higher orders draw on top, as the
 # owner's own QGIS transit styles draw the busiest routes over the rest.
 CHANNEL_TONES = ("#9ec3cf", "#76a9b9", "#4f8fa2", "#2a6a7d")
-CHANNEL_WIDTH_PT = (0.2, 0.15)  # (base, step per order)
+CHANNEL_WIDTH_PT = (0.2, 0.15)  # assumption: display choice (above), the base and the step per order, in points
+ORDER_HALF = 0.5  # definition: an order's class reaches half an order either side of it, so each whole order is one class
+MIN_MM_PLACES = 3  # definition: a channel's least width is written to the thousandth of a millimetre
 PT_MM = 25.4 / 72  # definition: one typographic point in millimetres
 # assumption: display choice, street names borrowed from urban-morpho-engine's style library (streets_edges_labels.qml):
 # 10 m tall on the ground in #323232, on a 2 m halo of #fafafa, laid along the line, so they grow with the streets,
@@ -480,8 +484,8 @@ STREET_LABEL_M = 10.0
 STREET_LABEL_HALO_M = 2.0
 STREET_LABEL_INK = "#323232"
 STREET_LABEL_HALO = "#fafafa"
-STREET_LABEL_MIN_PX = 5
-STREET_LABEL_PRIORITY = 3  # QGIS label priority, 0 to 10; the water's are 5
+STREET_LABEL_MIN_PX = 5  # assumption: display choice (above), the smallest name drawn, in screen pixels
+STREET_LABEL_PRIORITY = 3  # assumption: display choice, QGIS label priority (0 to 10), below the water's 5
 
 
 def _scale_mm(min_mm: float) -> str:
@@ -589,8 +593,8 @@ def strahler_channel_style(cell_m: float, orders: list[int]) -> str:
     for i, o in enumerate(sorted(set(orders)) or [1]):
         pt = base + step * o
         tone = CHANNEL_TONES[min(o, len(CHANNEL_TONES)) - 1]
-        ranges.append((o - 0.5, o + 0.5, f"Order {o}"))
-        symbols.append(_line_m(tone, cell_m * pt / (base + step), min_mm=round(pt * PT_MM, 3), cap="round",
+        ranges.append((o - ORDER_HALF, o + ORDER_HALF, f"Order {o}"))
+        symbols.append(_line_m(tone, cell_m * pt / (base + step), min_mm=round(pt * PT_MM, MIN_MM_PLACES), cap="round",
                                name=str(i), level=o))
     return _graduated("strahler", ranges, symbols, levels=True)
 
@@ -602,8 +606,8 @@ def basemap_styles() -> dict[str, tuple[str, str]]:
         "land": (_single(_plain_fill(GROUND_LAND)), "ground"),
         "sea": (_single(_plain_fill(GROUND_WATER)), "ground"),
         "water": (_single(_plain_fill(GROUND_WATER)), "ground"),
-        "coastline": (_single(_line(GROUND_RIVER, 0.2)), "ground"),
-        "waterways": (_single(_line(GROUND_RIVER, 0.3)), "ground"),
+        "coastline": (_single(_line(GROUND_RIVER, COASTLINE_MM)), "ground"),
+        "waterways": (_single(_line(GROUND_RIVER, WATERWAY_MM)), "ground"),
         "streets": (street_style(), "over"),
         "railways": (_single(_line_m(CONTEXT_GREY, RAIL_WIDTH_M, dash_m=RAIL_DASH_M, opacity=CONTEXT_OPACITY)), "over"),
     }

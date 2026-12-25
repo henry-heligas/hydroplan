@@ -281,7 +281,7 @@ def build_package(config: dict, out_dir: str, progress=None) -> dict:
         os.makedirs(os.path.join(out_dir, "rasters"))
     gpkg = os.path.join(out_dir, f"{site}.gpkg")
     catalog: list[dict] = []
-    run_lines = _lines(config.get("attribution", ""))
+    run_lines = _lines(config["attribution"])
     run_credit = " ".join(run_lines)
 
     results_licence = config.get("results_licence") or RUN_LAYER_LICENCE
@@ -413,7 +413,7 @@ def build_package(config: dict, out_dir: str, progress=None) -> dict:
         "hydroplan_version": __version__, "output_format": spec.FORMAT_VERSION, "crs": f"EPSG:{epsg}",
         "run_crs": "local Lambert azimuthal equal-area (WKT in the original run)", "settings": config.get("settings", []),
         "validation_summary": config.get("validation_summary", []), "caveats": config.get("caveats", []),
-        "disclaimer": config.get("disclaimer", ""), "roles": roles, "cell_m": summary["cellsize_m"],
+        "disclaimer": config["disclaimer"], "roles": roles, "cell_m": summary["cellsize_m"],
         "run_hydroplan_version": gis_meta(run_gpkg).get("hydroplan_version", ""),
         "withheld_references": withheld, "scores_only": sorted(scores_only),
     }
@@ -473,7 +473,7 @@ def _lines(text: str | list[str]) -> list[str]:
 
 def _credits(config: dict, catalog: list[dict]) -> list[str]:
     """Every credit line the package's layers need, once each, the study's own first."""
-    lines = _lines(config.get("attribution", ""))
+    lines = _lines(config["attribution"])
     run_credit = " ".join(lines)
     for c in catalog:
         if c["attribution"] and c["attribution"] != run_credit and c["attribution"] not in lines:
@@ -515,7 +515,7 @@ def _project(config: dict, gpkg: str, catalog: list[dict], roles: dict, cell_m: 
     styles_of = {r["layer"]: r.get("style") for r in config.get("references", [])}
     titles = {r["layer"]: r.get("title", r["layer"]) for r in config.get("references", [])}
     m = config.get("map", {})
-    disclaimer = config.get("disclaimer", "")
+    disclaimer = config["disclaimer"]
 
     def layer(table, title, styles, visible=True, subset=""):
         c = rows[table]
@@ -569,7 +569,7 @@ def _project(config: dict, gpkg: str, catalog: list[dict], roles: dict, cell_m: 
                              expanded=False))
     extent = transform_bounds("EPSG:4326", f"EPSG:{epsg}", *bbox, densify_pts=DENSIFY_POINTS)
     title = m.get("title", config["title"])
-    abstract = "\n\n".join(p for p in (m.get("abstract", config.get("intro", "")), disclaimer,
+    abstract = "\n\n".join(p for p in (m.get("abstract", config["intro"]), disclaimer,
                                          "Credits:\n" + "\n".join(credits)) if p)
     credit = "\n".join(p for p in (m.get("notice", ""), m.get("credit") or "\n".join(credits)) if p)
     return qgis.build_project_xml(title, os.path.basename(gpkg), groups, CRS.from_epsg(epsg).to_wkt(),
@@ -593,7 +593,7 @@ def readme(config: dict, meta: dict, catalog: list[dict], validation: list[dict]
              "extents and the planning zones; tick them to see them. Each layer's source, licence and credit are in "
              "its properties (Layer Properties > Information) and in the layer `layer_catalog`.", "",
              "## Read first", ""]
-    if config.get("disclaimer"):
+    if config["disclaimer"]:
         lines += [f"**{config['disclaimer']}**", ""]
     lines += [f"- {c}" for c in config.get("caveats", [])]
     lines += ["", "## How it was set up", ""] + [f"- {s}" for s in config.get("settings", [])]
@@ -629,10 +629,10 @@ def readme(config: dict, meta: dict, catalog: list[dict], validation: list[dict]
               "## Licences and use", "",
               f"Results of this study: {config['study_licence']}. "
               "Reference layers keep their own licences (table above)."]
-    if config.get("use_note", True) is True:
+    if config["use_note"] is True:
         lines += ["Layers marked for research or academic use are for coursework and research only; cite the source "
                   "and don't republish them."]
-    elif config.get("use_note"):
+    elif config["use_note"]:
         lines += [config["use_note"]]
     lines += [""]
     if credits:

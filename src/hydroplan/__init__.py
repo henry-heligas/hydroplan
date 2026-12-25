@@ -1,6 +1,6 @@
 """hydroplan: climate-forward hydrology screening for master planning."""
 
-__version__ = "0.8.1"  # before the imports, so submodules can import it
+__version__ = "0.9.0"  # before the imports, so submodules can import it
 
 from .climate import RAIN_TIERS, ClimateCase, default_cases
 from .pipeline import AnalysisConfig, AnalysisResult, Inputs, run_analysis

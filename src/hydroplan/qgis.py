@@ -22,22 +22,26 @@ from dataclasses import dataclass, field
 from xml.sax.saxutils import escape, quoteattr
 
 QGIS_VERSION = "3.34.0"  # assumption: the oldest QGIS the project is written for (the 3.34 long-term release)
-# definition: the corners of QGIS's map decorations (QgsDecorationItem::Placement, src/app/decorations, 3.34)
-BOTTOM_LEFT, BOTTOM_RIGHT, BOTTOM_CENTRE = 0, 3, 5
+# The corners of QGIS's map decorations (QgsDecorationItem::Placement, src/app/decorations, 3.34).
+BOTTOM_LEFT = 0  # definition: QgsDecorationItem::BottomLeft
+BOTTOM_RIGHT = 3  # definition: QgsDecorationItem::BottomRight
+BOTTOM_CENTRE = 5  # definition: QgsDecorationItem::BottomCenter
 # assumption: display choices for the map's furniture, the print portfolio's (the owner's rule: "The portfolio style
 # one should be used everywhere"): one muted ink #7a7a7a, the scale bar bottom left and the north mark bottom right,
 # the credit between them. The north mark is the portfolio's: an open circle of radius 1.4 mm in a 0.1 mm line, with
 # one 0.2 mm tick from its centre to the top, no letter and no arrowhead. QGIS's own canvas scale bar cannot rank its
 # ticks as the portfolio's does; its "tick down" style (a line with end ticks) is the nearest.
 FURNITURE_INK = "122,122,122,255"
-MARGIN_MM = 4
+MARGIN_MM = 4  # assumption: display choice (above), the furniture's distance from the map's edges
 SCALE_BAR_TICK_DOWN = 0  # definition: QgsDecorationScaleBar style 0, "Tick Down"
 SCALE_BAR_PREFERRED_M = 1000  # assumption: display choice, a round length QGIS snaps from as one zooms
-NORTH_MARK_MM = 3.0  # the circle's 2.8 mm across, and its line
+NORTH_MARK_MM = 3.0  # definition: the north mark's size, the circle 2.8 mm across and its line
 NORTH_MARK_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="3mm" height="3mm" viewBox="0 0 3 3">'
                   '<circle cx="1.5" cy="1.5" r="1.4" fill="none" stroke="#7a7a7a" stroke-width="0.1"/>'
                   '<line x1="1.5" y1="1.5" x2="1.5" y2="0.1" stroke="#7a7a7a" stroke-width="0.2"/></svg>')
 CREDIT_PT = 6.5  # assumption: display choice, the credit's type size in points
+SCALE_BAR_PT = 7  # assumption: display choice, the scale bar's type size in points
+ZIP_DATE = (1980, 1, 1, 0, 0, 0)  # definition: the earliest date a zip entry holds, fixed so a project gives the same bytes
 # GeoPackage geometry type (gpkg_geometry_columns, upper case) -> (QGIS geometry family, QGIS wkbType name)
 GEOMETRY = {"POINT": ("Point", "Point"), "MULTIPOINT": ("Point", "MultiPoint"),
             "LINESTRING": ("Line", "LineString"), "MULTILINESTRING": ("Line", "MultiLineString"),
@@ -212,7 +216,7 @@ def _furniture(credit: str) -> str:
     scale = ("<ScaleBar>" + _entry("Enabled", "bool", True) + _entry("Placement", "int", BOTTOM_LEFT) + margins
              + _entry("Style", "int", SCALE_BAR_TICK_DOWN) + _entry("PreferredSize", "int", SCALE_BAR_PREFERRED_M)
              + _entry("Snapping", "bool", True) + _entry("Color", "QString", FURNITURE_INK)
-             + _entry("OutlineColor", "QString", FURNITURE_INK) + _entry("TextFormat", "QString", _text_format(7))
+             + _entry("OutlineColor", "QString", FURNITURE_INK) + _entry("TextFormat", "QString", _text_format(SCALE_BAR_PT))
              + "</ScaleBar>")
     svg = "base64:" + base64.b64encode(NORTH_MARK_SVG.encode()).decode()
     north = ("<NorthArrow>" + _entry("Enabled", "bool", True) + _entry("Placement", "int", BOTTOM_RIGHT) + margins
@@ -232,7 +236,7 @@ def _zipped(name: str, project_xml: str) -> bytes:
     """A .qgz: a zip holding ``<name>.qgs``, with a fixed date so the same project gives the same bytes."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
-        info = zipfile.ZipInfo(f"{name}.qgs", date_time=(1980, 1, 1, 0, 0, 0))
+        info = zipfile.ZipInfo(f"{name}.qgs", date_time=ZIP_DATE)
         info.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(info, project_xml)
     return buffer.getvalue()

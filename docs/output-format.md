@@ -29,7 +29,7 @@ Runs written before format 1.0 (hydroplan 0.2) have no version stamp. Their laye
 
 | Version | Package | Changes |
 |---|---|---|
-| 1.8 | unreleased | Added `summary["hazard_classes"]`: the sea's flooding of every result by depth-only hazard class (AIDR Guideline 7-3, H1 to H6), land and residents per class. Present when the run has a coastal level |
+| 1.8 | 0.9.0 | Added `summary["hazard_classes"]`: the sea's flooding of every result by depth-only hazard class (AIDR Guideline 7-3, H1 to H6), land and residents per class. Present when the run has a coastal level |
 | 1.7 | 0.8.0 | Added where sea and river flooding overlap: `coastal_and_riverine_ha` and `people_coastal_and_riverine` on cases, the `flood_source_{case}_{landuse}` rasters (sea only, river only, both, rain ponding only), and the `flood_sources` GeoPackage layer and PostGIS table. In `cases.csv` and a newly created `cases` table the two fields sit next to `coastal_flooded_ha` and `people_coastal`; a database created before 1.7 gets them at the end of the table |
 | 1.6 | 0.7.0 | Added `summary["rain_record"]` (the rainfall record, its baseline range and each case's uplift and flooded land at both ends, read off the stress test; `null` when no record is named) and `summary["assumptions"]["method"]` (the method parameters the run used). The stress test now extends past 60 % when a case's uplift needs it |
 | 1.5 | 0.6.0 | Added cloudburst (bluespot) ponding: the `pluvial_*` fields on cases and `pluvial_depth_{case}_{landuse}` rasters, and `summary["cloudburst"]`, present as values only when the run has a cloudburst storm |
