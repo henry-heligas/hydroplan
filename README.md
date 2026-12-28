@@ -2,13 +2,15 @@
 
 Climate-forward hydrology screening for master planning. From a DEM, land cover, soils and an optional proposed land-use plan, `hydroplan` derives drainage networks, runoff, riverine and coastal flood hazard, and planning zones under several climate cases. It then reports what changes, where, and by how much.
 
+> **A screening, not a flood study.** hydroplan is made for teaching and early planning, with free global data. It hasn't been reviewed by a professional hydrologist or engineer. Its results don't replace an engineering flood study or an official flood map, and they shouldn't be used to decide about a single property, insurance or what to do in a flood. River flood depths are its weakest result: at Mumbai they showed no skill against JRC's global 100-year depths ([docs/mumbai.md](docs/mumbai.md), "Depth check").
+
 The climate framing follows the research in [`reports/Climate modeling state of the art.md`](reports/Climate%20modeling%20state%20of%20the%20art.md) (October 2026):
 
 - **Rainfall is indexed by global warming level (GWL).** The year each GWL is reached comes from a separate, swappable pathway table. CMIP7 scenarios (H, M, ML, L, VL) can replace the SSPs by loading a CSV, with no code changes.
 - **Rainfall uplift depends on storm duration.** It follows Australian Rainfall and Runoff 2024: about 15%/°C for 1-hour bursts, falling to 8%/°C at 24 hours. Uplift is applied **from the baseline record's own warming level**, which you must state, so trends already in the record aren't counted twice.
 - **Results come in three tiers, each with a planning role:**
 
-  | Case | Rainfall | Sea level | Used for |
+  | Case | Rainfall | Sea level | Meant to inform |
   |---|---|---|---|
   | `2050-central` | SSP2-4.5 in 2050 (~2.0 °C), central rates | AR6 SSP2-4.5 median | Sizing stormwater detention and green infrastructure |
   | `2100-upper` | SSP2-4.5 in 2100 (~2.9 °C, close to CMIP7 "Medium"), upper rates | AR6 SSP5-8.5 likely-high (1.01 m) | Drawing the Conserve and Adapt flood zones |
