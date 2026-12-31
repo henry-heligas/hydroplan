@@ -1,5 +1,5 @@
 {
-  "what": "Records of the Mumbai runs on hydroplan 0.8, copied byte for byte from out/ (which git ignores) so the website's Mumbai case page can read them at a committed revision. Only summary.json, the comparisons the page's figures use and the stage sweep behind its calibration are copied.",
+  "what": "Records of the Mumbai runs on hydroplan 0.8, copied byte for byte from out/ (which git ignores) so the website's Mumbai case page can read them at a committed revision. Only summary.json, the comparisons the page's figures use and the stage sweep behind its calibration are copied. In this public copy the six comparisons and the two hazard-class files give their paths relative to the repository, not to the computer the runs were made on, so their hashes here are those of the files as they stand.",
   "made_by": "tools/runs/mumbai_terrains_0_8.sh",
   "copied": "2026-12-11",
   "runs": [
@@ -19,9 +19,9 @@
         "note": "summary.json carries the output format, not the hydroplan version; the run's GeoPackage carries both"
       },
       "files": {
-        "compare/flood-spots/metrics.json": "0d759322c61795725fde87865b53cdcfaa0c67922a7346eb2e4cdc6c022d0193",
-        "compare/jrc-rp100/metrics.json": "03b8ee4b9343d63a0aa4de32d745012e999530a53e50febf1b18acf8fda5fdfa",
-        "compare/osm-waterways/metrics.json": "634e886c578f34fd544633fa138899713b969c9b6ad1746c5cb8c1669a1bad79",
+        "compare/flood-spots/metrics.json": "5e802480a240340fdb2aa505551fe867aca52d4799d516ec3d3bddb7c218d917",
+        "compare/jrc-rp100/metrics.json": "5fad7e684528e6fb2c4747503393377341207dec3c232c4e713c6b12f5dad869",
+        "compare/osm-waterways/metrics.json": "68d3d368bbb32d9340c9681abcb572a86b09e01a5bb32fb1934cd6fdf3f3dfd6",
         "summary.json": "2b51856090302a723ee99839eb8e270cfe5087ddee432befc9f880f566800604"
       }
     },
@@ -41,9 +41,9 @@
         "note": "summary.json carries the output format, not the hydroplan version; the run's GeoPackage carries both"
       },
       "files": {
-        "compare/flood-spots/metrics.json": "2891459719a70613bc2ec54c3bf4025eb291502f785af3fc4893998910126fab",
-        "compare/jrc-rp100/metrics.json": "3422ebd1116274e4ad3dd9b2bca123793dd9b86a905ee9d8ee9d7019d323a956",
-        "compare/osm-waterways/metrics.json": "234c8aad18ce5290ee6b62b23177ee330fe49dc4d7ce0d36d6b38c9864e79102",
+        "compare/flood-spots/metrics.json": "7ee7de9e69aa8a61018ec19df08e2b3f9ec0c89bdcd56dd4b7881f0eb0643a18",
+        "compare/jrc-rp100/metrics.json": "4db6a6a66c59900029d310dfaae8dc742a12cc984f1ac94701956e072a58311e",
+        "compare/osm-waterways/metrics.json": "4aa59b7163302fc56051ad09ba7e1fb063b2a98462a257945e81c5501e01eed6",
         "summary.json": "bd72a670121c9a24bff3e51682e052af203b11a80ff4c0d82caa0c033058ac4f"
       }
     }
@@ -62,12 +62,12 @@
     }
   ],
   "hazard_classes": {
-    "what": "The sea's flooding by depth-only hazard class (AIDR Guideline 7-3, S2186) for both runs, a floor because speed of water is not modelled; river depths are not classed (docs/mumbai.md). Copied byte for byte from out/mumbai_hazard_classes/.",
+    "what": "The sea's flooding by depth-only hazard class (AIDR Guideline 7-3, S2186) for both runs, a floor because speed of water is not modelled; river depths are not classed (docs/mumbai.md). Copied from out/mumbai_hazard_classes/, with paths relative to the repository.",
     "made_by": "tools/runs/mumbai_hazard_classes.py",
     "copied": "2026-12-12",
     "files": {
-      "hazard_classes/mumbai_copernicus_080.json": "4bbc3844d1fcbbdc0812ed300d7cae3287d7336a6ede47fe452ca3c1ed0681c2",
-      "hazard_classes/mumbai_fabdem_080.json": "c2750b6be8b0bfc20ef70300917c6bed8a210a082e65143e390bc191088be44c"
+      "hazard_classes/mumbai_copernicus_080.json": "e0a9116e670c3f87846ef104d3023565549a5194fb6ad98da55e22bdd7b04468",
+      "hazard_classes/mumbai_fabdem_080.json": "718c16328290381d07a6a8ebdd387d7a7f187efcb39c52dd1102e5841fa8a4d9"
     }
   }
 }

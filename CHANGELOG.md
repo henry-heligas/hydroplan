@@ -2,6 +2,13 @@
 
 The package version and the output format version are separate. See [docs/output-format.md](docs/output-format.md#versioning) for the format's rules.
 
+## Unreleased
+
+### Fixed
+- **The Mumbai records' manifest matches its files.** In this public copy, six comparisons and two hazard-class files
+  in `docs/mumbai/records/` give their paths relative to the repository, but `manifest.json` still listed the hashes
+  of the files as first copied. It now lists the hashes of the files as they stand. No figure changed.
+
 ## 0.9.0 (2026-12-25): output format 1.8
 
 ### Changed (the public copy)
