@@ -32,9 +32,13 @@ One study is published with the code: Mumbai ([docs/mumbai.md](docs/mumbai.md), 
 
 > A screening for teaching and early planning, made with free global data and an open tool. It hasn't been reviewed by a professional hydrologist or engineer. It doesn't replace an engineering flood study or an official flood map, and it shouldn't be used to decide about a single property, insurance or what to do in a flood. In a flood, follow the warnings of the India Meteorological Department and the Brihanmumbai Municipal Corporation.
 
-The same release holds the study's frozen data, the files its drawings and this map were made from, with a recipe for each. Unzip it into `docs/mumbai/data/` to build the demo again:
+The same release holds the study's frozen data, `mumbai-flood-case-page-M52-data.zip`: the three files its drawings and this map were made from. Its README gives the source, licence and credit of each file. Each file also has a recipe for making it again. To build the demo again, put the download in this repository's folder, check it, copy its three files into `docs/mumbai/data/` and build the map:
 
 ```bash
+unzip mumbai-flood-case-page-M52-data.zip
+(cd mumbai-flood-case-page-M52-data && sha256sum -c SHA256SUMS)
+mkdir -p docs/mumbai/data
+cp mumbai-flood-case-page-M52-data/project/data/* docs/mumbai/data/
 uv run hydroplan package handoff/configs/mumbai-demo.json --out handoff/mumbai-demo
 ```
 
